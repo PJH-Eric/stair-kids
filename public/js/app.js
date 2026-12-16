@@ -54,7 +54,7 @@
     modal: $('#modal-settings'), modalClose: $('#btn-settings-close'), setMsg: $('#set-msg'),
     setBgm: $('#set-bgm'), setBgmVol: $('#set-bgm-vol'),
     setSfx: $('#set-sfx'), setSfxVol: $('#set-sfx-vol'),
-    setVibrate: $('#set-vibrate'), setMotion: $('#set-motion'),
+    setVibrate: $('#set-vibrate'), setMotion: $('#set-motion'), setPads: $('#set-pads'),
     setColor: $('#set-color'), setGuide: $('#set-guide'),
     setClear: $('#set-clear'), setReset: $('#set-reset'), setDone: $('#set-done'),
     setBgmNum: $('#set-bgm-num'), setSfxNum: $('#set-sfx-num'),
@@ -1532,6 +1532,7 @@
     els.setSfx.checked = store.sfx;
     els.setSfxVol.value = Math.round(store.sfxVol * 100);
     els.setVibrate.checked = store.vibrate;
+    syncPadLayout();
     els.setMotion.checked = store.reduceMotion;
     els.setColor.checked = store.colorAssist;
     els.setGuide.checked = store.depthGuide;
@@ -1550,6 +1551,28 @@
     set(els.setBgmRow, els.setBgmVol, store.bgm);
     set(els.setSfxRow, els.setSfxVol, store.sfx);
   }
+
+  /** 觸控方向鍵排列：預設左右各一顆，單手玩可以兩顆靠同側（記住上次選擇） */
+  function syncPadLayout() {
+    const v = ['left', 'right'].includes(store.padLayout) ? store.padLayout : 'split';
+    document.body.dataset.pads = v;
+    if (els.setPads) els.setPads.querySelectorAll('.seg-btn').forEach(b => {
+      const on = b.dataset.pads === v;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  if (els.setPads) {
+    const pick = b => { store.padLayout = b.dataset.pads; syncPadLayout(); pushSettings(); b.focus(); };
+    els.setPads.addEventListener('click', e => { const b = e.target.closest('.seg-btn'); if (b) pick(b); });
+    els.setPads.addEventListener('keydown', e => {
+      const bs = [...els.setPads.querySelectorAll('.seg-btn')], i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(bs[(i + d + bs.length) % bs.length]); }
+    });
+  }
+  syncPadLayout();
 
   function pushSettings() {
     Store.save(store);

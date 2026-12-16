@@ -17,6 +17,7 @@
     sfx: true,
     sfxVol: 0.6,
     vibrate: true,
+    padLayout: 'split',    /* 觸控方向鍵排列：split 左右各一顆（預設）、left／right 兩顆靠同一側單手玩 */
     reduceMotion: false,
     colorAssist: false,
     depthGuide: false,

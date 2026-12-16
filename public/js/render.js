@@ -616,7 +616,7 @@
         ctx.translate(x + sway, y);
         if (cfg.shape === 'confetti' || cfg.shape === 'sprinkle') {
           ctx.rotate(rnd(i, 5) * 6 + (opts.reduceMotion ? 0 : time * 0.8));
-          ctx.globalAlpha = 0.55;
+          ctx.globalAlpha = 0.28;
           ctx.fillStyle = col;
           if (cfg.shape === 'sprinkle') roundRect(-size, -size * 0.35, size * 2, size * 0.7, size * 0.35);
           else ctx.beginPath(), ctx.rect(-size * 0.8, -size * 0.8, size * 1.6, size * 1.6);
@@ -1017,6 +1017,12 @@
           ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
           roundRect(x0, y, w, h, 4); ctx.stroke();
         }
+      }
+      /* 平台上緣加深：角色站的那條線一眼看得出來（局內畫面第二輪） */
+      if (st.kind !== 'spike' && st.kind !== 'spring') {
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = 'rgba(55,28,8,.62)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x0 + 4, y + 1.3); ctx.lineTo(x1 - 4, y + 1.3); ctx.stroke();
       }
       ctx.restore();
     }

@@ -520,6 +520,14 @@
             <input class="switch-input" type="checkbox" id="set-vibrate">
             <span class="switch" aria-hidden="true"></span>
           </label>
+          <div class="set-row set-seg-row" role="radiogroup" aria-labelledby="set-pads-label">
+            <span class="set-text"><b id="set-pads-label" data-i18n="set.pads">方向鍵排列</b><small data-i18n="set.pads.d">預設左右各一顆；單手玩可把兩顆放在同一側</small></span>
+            <div class="seg" id="set-pads">
+              <button type="button" class="seg-btn" role="radio" aria-checked="true" data-pads="split" data-i18n="set.pads.split">兩側</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-pads="left" data-i18n="set.pads.left">靠左</button>
+              <button type="button" class="seg-btn" role="radio" aria-checked="false" data-pads="right" data-i18n="set.pads.right">靠右</button>
+            </div>
+          </div>
           <label class="set-row" for="set-motion">
             <span class="set-text"><b data-i18n="set.motion">減少動態</b><small data-i18n="set.motion.d">關掉鏡頭震動與粒子，畫面比較不晃</small></span>
             <input class="switch-input" type="checkbox" id="set-motion">

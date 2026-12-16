@@ -1001,6 +1001,13 @@ button.soon-item:active { transform: translateY(2px); }
    * 380px 的手機在單機還放得下世界名稱，收掉只是白白浪費。 */
 }
 
+/* 方向鍵排列設定：三選一的分段按鈕 */
+.set-seg-row { cursor: default; flex-wrap: wrap; }
+.seg { display: inline-flex; flex: none; gap: 4px; padding: 3px; border-radius: 14px; background: var(--line); }
+.seg-btn { min-width: 56px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.seg-btn[aria-checked="true"] { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 0 rgba(150, 95, 40, .3); }
+.seg-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+
 /* 手機橫向：高度不足 → 按鍵縮小、資訊欄再收窄 */
 @media (orientation: landscape) and (max-height: 480px) {
   :root { --pad-w: 84px; --pad-h: 68px; }
@@ -1726,3 +1733,26 @@ html:lang(en) .home-support .support-label[lang="en"] { display: inline; }
   8%, 28% { background: #FFE2BC; border-color: var(--brand); transform: translateY(2px); box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { .td-l, .td-r { animation: none; } }
+
+/* ================= 第二輪：方向鍵左右分工、單手排列、按住亮邊 ================= */
+/* 橫向（高度 < 600，含手機）預設也是左右各一顆，和直向的左右手分工一致；單手排列另由設定選 */
+@media (orientation: landscape) and (max-height: 599px) {
+  .pad-right { left: auto; right: calc(18px + var(--safe-r)); }
+}
+/* 單手排列：兩顆並排在同一側，各種斷點的 bottom 沿用原值 */
+body[data-pads="left"] .pad-left { left: calc(var(--side-w, 0px) + 18px + var(--safe-l)); right: auto; }
+body[data-pads="left"] .pad-right { left: calc(var(--side-w, 0px) + 18px + var(--safe-l) + var(--pad-w, var(--pad-size)) + 16px); right: auto; }
+/* 直向沒有左側資訊欄（--side-w 是橫向才有意義的量測值），靠左時沿用直向原本的左邊距 */
+@media (orientation: portrait) {
+  body[data-pads="left"] .pad-left { left: calc(16px + var(--safe-l)); }
+  body[data-pads="left"] .pad-right { left: calc(16px + var(--safe-l) + var(--pad-w, var(--pad-size)) + 16px); }
+}
+@media (orientation: portrait) and (min-width: 700px) {
+  body[data-pads="left"] .pad-left { left: calc(28px + var(--safe-l)); }
+  body[data-pads="left"] .pad-right { left: calc(28px + var(--safe-l) + var(--pad-w, var(--pad-size)) + 16px); }
+}
+body[data-pads="right"] .pad-right { left: auto; right: calc(18px + var(--safe-r)); }
+body[data-pads="right"] .pad-left { left: auto; right: calc(18px + var(--safe-r) + var(--pad-w, var(--pad-size)) + 16px); }
+/* 按住時整顆鍵亮起金邊，箭頭變深，離開或取消後立即回復 */
+.pad.pressed { border-color: #FFC21A; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .8), 0 1px 0 rgba(150, 95, 40, .35), 0 0 0 4px rgba(255, 194, 26, .85), 0 0 18px rgba(255, 194, 26, .7); }
+.pad.pressed svg { color: #B0480E; }
