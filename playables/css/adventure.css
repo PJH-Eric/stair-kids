@@ -1,0 +1,348 @@
+/* 視覺方向：暖色探險手帳，清楚的資訊卡與樓梯形狀點綴。 */
+body {
+  background: radial-gradient(circle at 12% 14%, #fff8d9 0, transparent 30%),
+    radial-gradient(circle at 88% 20%, #dff3e7 0, transparent 28%),
+    linear-gradient(160deg, #fff8ed, #f9e5ce);
+}
+
+#screen-home { text-align: center; padding-top: calc(76px + var(--safe-t)); }
+#screen-home .home-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  width: min(980px, 100%);
+  padding: clamp(12px, 2vw, 24px);
+}
+#screen-home .home-content { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+#screen-home .home-art { width: 100%; margin: 0; }
+#screen-home .home-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(158, 88, 40, .16));
+}
+#screen-home .title { color: #a85129; letter-spacing: .035em; }
+#screen-home .subtitle { color: #705543; font-weight: 700; }
+#screen-home .home-buttons { width: min(390px, 100%); }
+#screen-home .home-buttons .big-btn { width: 100%; min-height: 54px; }
+/* 兩個入口各有自己的圖示與一行說明：單人＝橘色一個人，對戰＝玩家色藍／紅兩個人 */
+#screen-home .home-mode {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 10px 18px 10px 12px;
+  min-height: 64px;
+}
+#screen-home .home-mode .mode-ico {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+#screen-home .home-mode .mode-ico svg { width: 34px; height: 34px; display: block; }
+#screen-home .home-mode .mode-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+#screen-home .home-mode .mode-txt b { font-size: 19px; }
+#screen-home .home-mode .mode-txt small { font-size: 12.5px; font-weight: 600; opacity: .85; overflow-wrap: anywhere; }
+#screen-home .home-mode.solo .mode-ico { background: rgba(255, 255, 255, .26); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45); }
+#screen-home .home-mode.versus {
+  background: linear-gradient(180deg, #ffffff, #eaf3ee);
+  color: #285f49;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .9), 0 5px 0 rgba(60, 120, 95, .22), 0 14px 26px rgba(60, 100, 80, .16);
+}
+#screen-home .home-mode.versus .mode-ico {
+  background: linear-gradient(90deg, rgba(79, 134, 214, .14) 50%, rgba(242, 84, 91, .14) 50%);
+  box-shadow: inset 0 0 0 2px rgba(60, 120, 95, .2);
+}
+#screen-home .home-keys, #screen-home .home-records {
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid #ead8c1;
+  border-radius: 16px;
+  padding: 8px 14px;
+}
+#screen-home .home-keys { font-size: 13px; margin-bottom: 18px; }
+#screen-home .home-records { margin-top: 18px; }
+
+@media (max-width: 900px) {
+  #screen-home .home-shell { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 480px; padding: 4px; }
+  #screen-home .home-art { width: min(300px, 28vh); justify-self: center; }
+  #screen-home .title { font-size: clamp(27px, 7vw, 38px); }
+  #screen-home .subtitle { margin-bottom: 12px; }
+}
+
+@media (max-height: 520px) and (min-width: 600px) {
+  #screen-home { padding-top: calc(64px + var(--safe-t)); padding-bottom: calc(12px + var(--safe-b)); }
+  #screen-home .home-shell { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); max-width: 900px; gap: 20px; padding: 0; }
+  #screen-home .home-art { width: 100%; }
+  #screen-home .home-art-svg { max-height: calc(100dvh - 92px); }
+  #screen-home .title { font-size: 28px; margin-bottom: 6px; }
+  #screen-home .subtitle { font-size: 13px; line-height: 1.3; }
+  #screen-home .subtitle, #screen-home .home-keys { margin-bottom: 8px; }
+  #screen-home .home-records { margin-top: 8px; padding: 3px 8px; }
+  #screen-home .home-buttons { gap: 8px; }
+  #screen-home .home-buttons .big-btn { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  #screen-home .home-mode .mode-ico { width: 36px; height: 36px; border-radius: 10px; }
+  #screen-home .home-mode .mode-ico svg { width: 28px; height: 28px; }
+  #screen-home .home-mode .mode-txt b { font-size: 16px; }
+  #screen-home .home-mode .mode-txt small { font-size: 11px; }
+  #screen-home .home-keys { font-size: 11px; padding: 4px 10px; }
+}
+
+@media (max-width: 360px) {
+  #screen-home .home-shell { gap: 10px; }
+  #screen-home .home-art { width: min(280px, 26vh); }
+}#screen-help .panel {
+  background: linear-gradient(150deg, #fffefa, #fff5e9);
+  border-color: #e9d2b6;
+  box-shadow: 0 8px 0 rgba(145, 95, 54, .1), 0 20px 45px rgba(99, 65, 40, .14);
+}#screen-help h2 {
+  color: #a85129;
+  font-size: clamp(23px, 4vw, 30px);
+}
+
+.side {
+  background: linear-gradient(180deg, #fffaf1, #f9e9d5);
+  border-color: #e7ceb0;
+}
+.side-who { border-color: #e7ceb0; }
+.side-depth strong { font-variant-numeric: tabular-nums; }
+.side-block, .side-foe, .side-live {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .65);
+  padding: 8px 10px;
+}
+.world-bar { background: #eadbc8; }
+.world-bar i { background: linear-gradient(90deg, #f6c36d, #e88949); }
+.pad { border-color: rgba(133, 80, 40, .32); }
+.stage-overlay { background: rgba(65, 43, 31, .52); }
+.ov-card {
+  background: linear-gradient(155deg, #fffefa, #fff0db);
+  border-color: #f2d6b2;
+  box-shadow: 0 10px 0 rgba(80, 46, 27, .15), 0 22px 50px rgba(55, 33, 23, .25);
+}
+.ov-card h2 { color: #a85129; }
+.result-stats { background: #fffdf8; border-color: #efddc6; }
+.result-stats li { padding: 4px 0; border-bottom: 1px solid #f2e8da; }
+.result-line b { color: #bd5e30; font-variant-numeric: tabular-nums; }
+
+.help-block {
+  padding: 14px 16px;
+  border: 1px solid #eedcc6;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .72);
+}
+.help-block h3 { color: #a85129; }
+.help-steps li + li { border-top: 1px solid #f2e8da; padding-top: 10px; }
+.help-ceiling figure { background: #fff8ed; border-radius: 12px; padding: 10px; }
+
+@media (max-width: 760px) {
+  .side-block, .side-foe, .side-live { padding: 3px 6px; }
+  #screen-home .home-buttons { gap: 9px; }#screen-help .panel { padding: 18px; }
+  .help-block { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-bar i { transition: none; }
+}
+
+/* 橫向矮螢幕：縮短結算資訊的縱向空間，避免按鈕聚焦時捲走標題。 */
+@media (max-height: 460px) and (orientation: landscape) {
+  .result-hero { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+  .result-hero .kid-full { height: 48px; }
+  .result-stats { padding: 6px 10px; }
+  .result-stats li { padding: 1px 0; }
+  .result-new { font-size: 14px; margin: 0; }
+  .ov-btns { margin-top: 6px; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .ov-card { padding: 8px 12px; }
+  .ov-btns { gap: 4px; }
+  .ov-btns .big-btn { padding: 6px 10px; }
+}
+
+/* 直向操作區：88px 按鍵，上下各保留 12px 內距。 */
+@media (orientation: portrait) and (pointer: coarse) {
+  .pads {
+    top: auto;
+    height: calc(112px + var(--safe-b));
+  }
+  .pad { height: 88px; bottom: calc(12px + var(--safe-b)); }
+}
+
+/* ---------- 遊戲中回饋：低血量脈動、愛心被打到 ---------- */
+.low-hp-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 19;
+  background: radial-gradient(ellipse at center, rgba(255, 40, 60, 0) 55%, rgba(214, 25, 40, .5) 100%);
+  transition: opacity .3s;
+}
+.low-hp-glow.on { opacity: 1; animation: low-hp-beat 1.1s ease-in-out infinite; }
+@keyframes low-hp-beat {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
+}
+.hearts.hit { animation: hearts-hit .46s ease-out; }
+@keyframes hearts-hit {
+  0%, 100% { transform: translateX(0); filter: none; }
+  20% { transform: translateX(-3px); filter: drop-shadow(0 0 6px rgba(214, 49, 79, .9)); }
+  45% { transform: translateX(3px); }
+  70% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .low-hp-glow.on { animation: none; opacity: .7; }
+  .hearts.hit { animation: none; filter: drop-shadow(0 0 6px rgba(214, 49, 79, .9)); }
+}
+
+/* ---------- 結算主視覺：超大深度數字、最高紀錄徽章、勝負表情 ---------- */
+.result-hero { width: 100%; gap: 8px; }
+.rh-solo { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-width: 0; }
+.rh-kid { flex: 0 0 auto; }
+.rh-depth { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 2px; }
+.rh-label { font-size: 13px; font-weight: 800; color: #8a6a4a; letter-spacing: .06em; }
+.rh-num { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rh-num b { font-size: 30px; line-height: 1; color: #bd5e30; }
+.rh-num i { font-style: normal; font-size: 15px; font-weight: 800; color: #8a6a4a; }
+.rh-num.big b {
+  font-size: clamp(54px, 15vw, 84px);
+  line-height: .95;
+  text-shadow: 0 3px 0 #fff, 0 6px 0 rgba(189, 94, 48, .16);
+}
+.rh-num.big i { font-size: 24px; }
+.rh-sub { font-size: 13px; line-height: 1.35; color: #705543; text-align: left; overflow-wrap: anywhere; }
+
+.rh-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  padding-top: 16px;
+}
+.rh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 6px 8px;
+  border: 3px solid;
+  border-radius: 18px;
+  background: #fff;
+}
+.rh-card.p1 { border-color: #4f86d6; background: linear-gradient(180deg, #eef4ff, #fff 70%); }
+.rh-card.p2 { border-color: #f2545b; background: linear-gradient(180deg, #fff0f0, #fff 70%); }
+.rh-card.win {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 4px rgba(255, 212, 77, .6), 0 10px 20px rgba(217, 154, 30, .25);
+}
+.rh-card.win .rh-num b { color: #2f9a54; }
+.rh-card.lose { filter: saturate(.75); }
+.rh-card.lose .rh-num b { color: #8a7a6c; }
+.rh-crown { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); display: block; line-height: 0; }
+.rh-face { display: block; line-height: 0; }
+.rh-face svg { border-radius: 50%; background: rgba(255, 255, 255, .8); }
+.rh-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 800; color: #5a3b1e; }
+.rh-card .rh-sub { text-align: center; font-size: 12px; }
+.rh-vs { align-self: center; font-size: 14px; font-weight: 900; color: #a85129; }
+
+.result-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 16px 3px 8px;
+  border-radius: 999px;
+  color: #8a5a00;
+  background: linear-gradient(180deg, #fff3b8, #ffd44d);
+  border: 2px solid #e0a61e;
+  box-shadow: 0 3px 0 rgba(217, 154, 30, .35);
+  font-size: 17px;
+  animation: badge-pop .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.result-new .medal { flex: 0 0 auto; display: block; }
+.result-new.near {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  animation: none;
+  font-size: 15px;
+  color: #bd5e30;
+}
+@keyframes badge-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.rh-kid svg, .rh-card.win .rh-face svg { animation: rh-bob 1.6s ease-in-out infinite; }
+@keyframes rh-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.rh-card.lose .rh-face svg { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .result-new, .rh-kid svg, .rh-card.win .rh-face svg { animation: none; }
+}
+@media (max-width: 360px) {
+  .rh-card { padding: 8px 3px 6px; }
+  .rh-name { font-size: 12.5px; }
+  .rh-num b { font-size: 26px; }
+  .rh-solo { gap: 8px; }
+}
+/* 手機橫向：卡片壓扁，角色縮小，按鈕仍在視線內 */
+@media (max-height: 460px) and (orientation: landscape) {
+  .rh-solo .kid-full { height: 76px; width: auto; }
+  .rh-num.big b { font-size: 46px; }
+  .rh-versus { padding-top: 12px; }
+  .rh-card { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; padding: 6px 8px; }
+  .rh-face svg { width: 44px; height: 44px; }
+  .rh-name { flex: 1 1 100%; text-align: center; }
+  .rh-num b { font-size: 24px; }
+  .rh-crown { top: -16px; }
+  .rh-crown svg { width: 22px; height: 17px; }
+  .result-hero { flex-direction: column; }
+}
+
+/* 手機橫向：結算改左右兩欄（左：標題與主視覺、右：統計），三顆按鈕排一列，整張卡不必上下捲動。 */
+@media (max-height: 460px) and (orientation: landscape) {
+  .ov-card {
+    width: min(100%, 780px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "title stats" "hero stats" "badge stats" "btns btns";
+    column-gap: 14px;
+    align-items: center;
+  }
+  .ov-card h2 { grid-area: title; }
+  .result-hero { grid-area: hero; }
+  .result-new { grid-area: badge; justify-self: center; font-size: 14px; }
+  .result-new .medal { width: 22px; height: 22px; }
+  .result-stats { grid-area: stats; margin: 0; align-self: stretch; }
+  .result-stats ul { grid-template-columns: 1fr; gap: 0; }
+  .ov-btns { grid-area: btns; flex-wrap: nowrap; }
+  .ov-btns .big-btn { flex: 1 1 0; }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .result-stats ul { grid-template-columns: 1fr; }
+  .result-stats li { white-space: nowrap; }
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #e0405f; animation: live-pulse 1.2s ease-in-out infinite; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+.mini-btn.go.join { background: linear-gradient(180deg, #ffb45e, #f0892f); color: #fff; border-color: #d97a22; }
+.mini-btn.go.watch { background: linear-gradient(180deg, #eaf6fb, #cfe8f4); color: #2f6f8f; border-color: #a9d2e6; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+@keyframes seat-plus-bob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.pill.ready { display: inline-flex; align-items: center; gap: 3px; }
+@keyframes seat-ready-pop { 0% { transform: scale(.94); } 55% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes seat-ok-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@keyframes seat-spark {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(.4); }
+}
+
+/* 選手卡的名字（含「你」與電腦難度）允許換成兩行，不再被省略號吃掉。 */
+.rh-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; text-align: center; line-height: 1.2; }
+
+/* 平板以上：首頁主視覺與入口按鈕放大一點，不要在大螢幕上顯得太小。 */
+@media (min-width: 700px) and (min-height: 700px) {
+  #screen-home .home-buttons { width: min(470px, 100%); }
+}
