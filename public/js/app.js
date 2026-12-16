@@ -679,6 +679,7 @@
         /* 畫面內插用：推進之前先記下「上一格」的鏡頭與角色位置 */
         snapshotPrev(s);
         const cmd = input.read();
+        if (cmd.dir) hideRotateTipOnMove();
         const inputs = { p1: { dir: cmd.dir } };
         /* AI 跟真人走同一個管道，也在同一個固定步長裡決策 */
         if (G.ai) inputs.ai1 = G.ai.read(s, Rules.STEP);
@@ -725,6 +726,7 @@
   function onlineFrame(s, now, dt) {
     G.time += dt;
     const cmd = G.spectating ? { dir: 0 } : input.read();
+    if (cmd.dir) hideRotateTipOnMove();
     online.frame(now, cmd.dir);
     handleEvents(online.takeEvents());
     /* 結算 callback 會在事件處理中取消動畫並清掉角色；不要讓同一幀在清除後又畫回最後一幀。 */
@@ -1729,6 +1731,10 @@
   function updateRotateTip() {
     const show = shortStage() && !store.seenRotateTip;
     els.rotateTip.hidden = !show;
+  }
+  /* 玩家一開始移動就收起（只收這一局，不記成已讀；按「知道了」才不再出現） */
+  function hideRotateTipOnMove() {
+    if (!els.rotateTip.hidden) els.rotateTip.hidden = true;
   }
   els.rotateClose.addEventListener('click', () => {
     store.seenRotateTip = true;

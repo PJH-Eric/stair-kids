@@ -581,21 +581,23 @@ button.soon-item:active { transform: translateY(2px); }
   100% { transform: scale(1) rotate(0); opacity: 1; }
 }
 
+/* 直向建議放在左側資訊欄裡（只有手機短橫屏才會出現），不疊在樓梯畫面上 */
 .rotate-tip {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: auto;
   background: rgba(255, 255, 255, .94);
   border: 2px solid var(--line);
-  border-radius: 999px;
-  padding: 5px 8px 5px 14px;
+  border-radius: 12px;
+  padding: 6px 8px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  z-index: 30;
+  justify-content: space-between;
+  gap: 4px 6px;
+  font-size: 12px;
+  line-height: 1.3;
 }
+.rotate-tip .mini-btn { white-space: nowrap; flex: 0 0 auto; }
+.rotate-tip:not([hidden]) + .side-foot { margin-top: 6px; }
 .rotate-tip[hidden] { display: none; }
 
 /* ---------- 觸控方向鍵 ---------- */

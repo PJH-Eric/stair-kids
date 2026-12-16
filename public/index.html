@@ -406,6 +406,11 @@
         <p class="chat-typing" id="game-chat-typing" role="status" data-i18n="chat.typing">打字中：方向鍵停用，送出或按 Esc 回到遊戲</p>
       </div>
 
+      <!-- 手機短橫屏的直向建議：放在左側資訊欄，不壓到上方天花板與平台；第一次移動就收起 -->
+      <div class="rotate-tip" id="rotate-tip" hidden>
+        <span data-i18n="hud.rotate">轉成直向比較好玩</span>
+        <button type="button" class="mini-btn" id="rotate-close" data-i18n="hud.gotIt">知道了</button>
+      </div>
       <div class="side-foot">
         <div class="side-row small" id="hud-best"></div>
         <div class="side-row small" id="hud-net">單機一人挑戰</div>
@@ -428,10 +433,6 @@
         <b class="countdown-tip" id="countdown-tip" hidden></b>
       </div>
       <div class="overlay milestone" id="overlay-milestone" hidden><span id="milestone-text"></span></div>
-      <div class="rotate-tip" id="rotate-tip" hidden>
-        <span data-i18n="hud.rotate">轉成直向比較好玩</span>
-        <button type="button" class="mini-btn" id="rotate-close" data-i18n="hud.gotIt">知道了</button>
-      </div>
 
       <!-- 結算：跟打地鼠一樣直接蓋在畫面上，不換路由，樓梯定格留在後面 -->
       <div class="stage-overlay" id="ov-result" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
