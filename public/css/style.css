@@ -1160,6 +1160,13 @@ button.soon-item:active { transform: translateY(2px); }
 .lobby-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .lobby-actions .big-btn { flex: 1 1 180px; }
 
+/* 手機橫向時，讓線上大廳的操作區避開左下聊天按鈕。 */
+@media (orientation: landscape) and (max-height: 500px) {
+  #screen-lobby {
+    padding-left: calc(76px + env(safe-area-inset-left, 0px));
+  }
+}
+
 /* ---------- 房間列表 ---------- */
 
 .room-list, .seat-list, .spec-list, .chat-list { list-style: none; margin: 0; padding: 0; }
