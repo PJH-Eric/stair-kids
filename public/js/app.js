@@ -22,6 +22,9 @@
     foeField: $('#foe-field'), foePicker: $('#foe-picker'), foeNote: $('#foe-note'),
     setupTitle: $('#setup-title'), setupHint: $('#setup-hint'), diffLabel: $('#diff-label'),
     vsAi: $('#btn-vs-ai'), start: $('#btn-start'),
+    idFace: $('#id-face'), idName: $('#id-name'), idChar: $('#id-char'),
+    idEdit: $('#id-edit'), idEditBtn: $('#btn-id-edit'),
+    homeKeys: $('#home-keys'), homeTouch: $('#home-touch'),
     sideFoe: $('#side-foe'), hudFoeName: $('#hud-foe-name'), hudFoeLabel: $('#hud-foe-label'),
     hudFoeDepth: $('#hud-foe-depth'), hudFoeHp: $('#hud-foe-hp'),
     canvas: $('#canvas'), actors: $('#actors'), stage: $('#stage'),
@@ -259,7 +262,11 @@
     els.finishBtn.hidden = true;
     measureCorners();
     if (name === 'home') renderHomeRecords();
-    if (name === 'setup') renderSetup();
+    if (name === 'setup') {
+      delete els.nickname.dataset.dirty;
+      els.idEditBtn.setAttribute('aria-expanded', 'false');
+      renderSetup();
+    }
     if (name === 'records') renderRecords();
     /* 進遊戲畫面才量得到真正的尺寸（隱藏中的 section 量出來是 0），所以在這裡重新收邊 */
     if (name === 'game') { blurTyping(); applyRenderOptions(); updateRotateTip(); }
@@ -409,9 +416,13 @@
     /* 從一個人玩切到對戰時，如果原本選的是幼幼班就退回普通 */
     if (vs && !Rules.DIFFICULTY[G.difficulty].versus) G.difficulty = 'normal';
 
-    els.nickname.value = store.nickname || '';
-    els.nickname.placeholder = Nicknames.random();
+    if (!els.nickname.dataset.dirty) {
+      els.nickname.value = store.nickname || '';
+      els.nickname.placeholder = Nicknames.random();
+    }
 
+    renderIdCard();
+    setIdEdit(els.idEditBtn.getAttribute('aria-expanded') === 'true');
     els.charPicker.innerHTML = Characters.CHARACTERS.map(c =>
       '<button class="char-opt" type="button" role="radio" data-char="' + c.id + '" aria-checked="' +
       (c.id === G.char) + '">' + Render.kidAvatarSvg(c, 56) + c.name + '</button>').join('');
@@ -427,6 +438,29 @@
     els.diffNote.textContent = diffNote(G.difficulty);
     renderFoePicker(vs);
   }
+
+  /* 角色與名字收合成「目前頭像＋更換」：預設只顯示難度與開始，要改才展開 */
+  function renderIdCard() {
+    const c = Characters.byId ? Characters.byId(G.char) : Characters.CHARACTERS.find(x => x.id === G.char);
+    const typed = (els.nickname.value || '').trim();
+    els.idFace.innerHTML = Render.kidAvatarSvg(c, 44);
+    els.idName.textContent = typed || store.nickname || els.nickname.placeholder;
+    els.idChar.textContent = c.name;
+  }
+  function setIdEdit(open) {
+    els.idEditBtn.setAttribute('aria-expanded', String(open));
+    els.idEdit.hidden = !open;
+    els.idEditBtn.textContent = T(open ? 'setup.changeDone' : 'setup.change');
+    if (open) {
+      const cur = els.charPicker.querySelector('[aria-checked="true"]');
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  els.idEditBtn.addEventListener('click', () => {
+    setIdEdit(els.idEditBtn.getAttribute('aria-expanded') !== 'true');
+    sound.play('click');
+  });
+  els.nickname.addEventListener('input', () => { els.nickname.dataset.dirty = '1'; renderIdCard(); });
 
   /** 電腦對手強度：跟遊戲難度一樣，或是神話（只有對電腦才有；遊戲規則仍照上面選的難度） */
   function renderFoePicker(vs) {
@@ -1653,12 +1687,17 @@
   }
   function syncPads() {
     els.pads.classList.toggle('no-touch', !wantsPads());
+    /* 首頁提示：觸控裝置示範「按住左／右鍵」，有鍵盤的才寫方向鍵 */
+    const touch = wantsPads();
+    els.homeTouch.hidden = !touch;
+    els.homeKeys.hidden = touch;
   }
   /* 真的用手指碰螢幕了：把按鍵放出來，並重新排版（空間要讓給按鍵） */
   window.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'touch' || padsForced) return;
     padsForced = true;
     els.pads.classList.remove('no-touch');
+    syncPads();
     applyRenderOptions();
   }, true);
 

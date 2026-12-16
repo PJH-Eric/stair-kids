@@ -58,4 +58,15 @@ ok('六個世界都有階梯材質需要的欄位', () => {
   }
 });
 
+ok('單機設定頁：角色與名字收合、開始鍵固定、觸控首頁提示', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(require('node:path').join(__dirname, '../public/index.html'), 'utf8');
+  assert.ok(/id="btn-id-edit"[^>]*aria-expanded="false"[^>]*aria-controls="id-edit"/.test(html), '更換鈕要有 aria-expanded');
+  assert.ok(/id="id-edit"[^>]*hidden/.test(html), '角色與名字預設收合');
+  assert.ok(html.indexOf('id="diff-picker"') < html.indexOf('id="char-picker"'), '難度排在角色之前');
+  assert.ok(html.includes('id="home-touch"'), '觸控首頁提示');
+  const css = fs.readFileSync(require('node:path').join(__dirname, '../public/css/style.css'), 'utf8');
+  assert.ok(/\.setup-actions\s*\{[^}]*position:\s*sticky/.test(css), '開始鍵固定在底列');
+});
+
 console.log('\n' + pass + ' 項通過，0 項失敗');
