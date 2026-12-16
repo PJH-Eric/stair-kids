@@ -532,7 +532,7 @@
     'lobby.create': 'New Room',
     'lobby.hint': 'Quick Join finds a room that is waiting for someone. If there is none, it opens one for you.',
     'lobby.forfeit': 'Heads-up: once a match starts, leaving or losing connection is an instant loss, with no grace period. Leaving while still waiting is free.',
-    'lobby.invitePath': 'To play with a friend: tap “Open a new room”, then “Invite Link” inside the room, and paste it to your friend in a chat app on your phone.',
+    'lobby.invitePath': 'To play with a friend: tap “New Room”, then “Invite Link” inside the room, and paste it to your friend in a chat app on your phone.',
     'lobby.rooms': 'Rooms',
     'lobby.onlineCount': 'Online now: {n}',
     'lobby.empty.title': 'No rooms yet',
