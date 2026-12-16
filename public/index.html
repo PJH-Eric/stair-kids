@@ -199,6 +199,8 @@
       <button id="btn-create" class="big-btn" type="button" data-i18n="lobby.create">開一間新房</button>
     </div>
     <p class="hint" data-i18n="lobby.hint">快速加入會幫你找一間還在等人的房；沒有的話就自己開一間等別人進來。</p>
+    <p class="hint" data-i18n="lobby.invitePath">想找朋友：先按「開一間新房」，進房後按「產生邀請連結」，再用手機的 LINE 等通訊軟體貼給朋友。</p>
+    <p class="hint warn-hint" data-i18n="lobby.forfeit">提醒：對局一開始，離開或斷線就直接判輸（沒有寬限秒數）；還在等人時離開不算輸。</p>
 
     <div class="field">
       <span data-i18n="lobby.rooms">房間列表</span>
@@ -237,6 +239,8 @@
     </div>
 
     <p class="hint" id="room-hint"></p>
+
+    <p class="hint warn-hint" data-i18n="room.forfeit">提醒：開始後離開或斷線就直接判輸，沒有寬限秒數。準備好再按。</p>
 
     <div class="room-actions">
       <button id="btn-ready" class="big-btn primary" type="button">我準備好了</button>
@@ -575,7 +579,7 @@
 
 <script src="js/analytics.js?v=20261216"></script>
 <script src="js/i18n.js?v=20261216"></script>
-<script src="js/locales.js?v=20261216"></script>
+<script src="js/locales.js?v=20261217"></script>
 <script src="js/config.js?v=20261216"></script>
 <script src="js/rng.js?v=20261216"></script>
 <script src="js/stairs.js?v=20261216"></script>
