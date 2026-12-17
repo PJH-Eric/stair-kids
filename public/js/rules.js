@@ -103,6 +103,7 @@
       ceilInterval: ceilInterval, /* 被天花板頂住幾秒 −1；null＝不扣血 */
       spikeRate: rates.spike,
       fakeRate: rates.fake,
+      ceilNoHeal: false,          /* 被天花板刺到後，下一次落地不回血（簡單） */
       cloudCeiling: false,        /* 天花板畫成雲朵（幼幼班） */
       hpAsNumber: false,          /* 愛心＋數字顯示（幼幼班 20 顆太長） */
       endless: false,             /* 沒有終點，靠「結束這局」收局 */
@@ -120,13 +121,17 @@
     /* 三段對戰難度刻意拉開（Eric：「難易度不太明顯」）。
      * 「大概被刺幾次會死」＝ hp ÷ 平均傷害：簡單 ≈ 9 次、普通 ≈ 5 次、困難 ≈ 2～3 次。 */
     easy: makeDifficulty('easy', '簡單', 1.8, 22, 0.08, 1.8, 14, 1.2,
-      { spikeDamage: { base: [1, 2], deep: [1, 3] } }),
+      /* 簡單的天花板傷害低，落地 +1 幾乎完全抵銷，站著不動也死不了；
+       * 所以被天花板刺到後的第一次落地不回血，有在往下走的人幾乎不受影響。 */
+      { ceilNoHeal: true, spikeDamage: { base: [1, 2], deep: [1, 3] } }),
     normal: makeDifficulty('normal', '普通', 2.8, 20, 0.12, 2.2, 10, 0.6,
       { spikeDamage: { base: [1, 3], deep: [2, 4] } }),
     hard: makeDifficulty('hard', '困難', 3.6, 18, 0.15, 2.6, 9, 0.4,
       { spikeDamage: { base: [2, 3], deep: [3, 5] } }),
-    /* 神話：比困難再狠一階 —— 下捲更快、血更少、刺更痛，電腦對手也直接用神話等級 */
-    mythic: makeDifficulty('mythic', '神話', 4.4, 15, 0.18, 3.2, 8, 0.3,
+    /* 神話：比困難再狠一階 —— 下捲更快、血更少、刺更痛，電腦對手也直接用神話等級。
+     * 上限 2.6 倍（每秒 11.4 格）：3.2 倍時到頂後幾秒內必死，等於一道牆；
+     * 也要維持「最高下捲速度 ＜ CEIL_PUSH」。 */
+    mythic: makeDifficulty('mythic', '神話', 4.4, 15, 0.18, 2.6, 8, 0.3,
       { spikeDamage: { base: [3, 4], deep: [4, 6] } })
   };
   const DIFFICULTY_LIST = ['baby', 'easy', 'normal', 'hard', 'mythic'];
@@ -189,6 +194,7 @@
       hurtBy: null,                    /* 最近一次扣血的來源，前端用來決定要播哪一種受傷特效 */
       hurtAmount: 0,                   /* 最近一次扣了幾顆（傷害是 1～5 隨機，畫面要顯示數字） */
       ceilHits: 0,                     /* 被天花板刺到幾次；當亂數的 tag，保證回溯重演算出同一個值 */
+      healBlock: false,                /* 剛被天花板刺到，下一次落地不回血（只有 ceilNoHeal 的難度） */
       ceilCool: 0,                     /* 天花板扣血的冷卻（秒），碰到就立刻扣、之後要等冷卻 */
       sinking: 0,                      /* 比正常位置低幾格（超過 SINK_WARN 才算，給前端做警示強度） */
       fell: false,                     /* 是不是掉出畫面下緣摔死的 */
@@ -366,6 +372,7 @@
     if (player.ceilCool <= 0) {
       player.ceilCool = diff.ceilInterval;
       player.ceilHits++;
+      if (diff.ceilNoHeal) player.healBlock = true;
       damage(player, rollSpikeDamage(s, player, 'ceil' + player.ceilHits), 'ceiling', out);
     }
     return true;
@@ -698,7 +705,10 @@
     /* 踩到非刺的地方回復 1 顆愛心（參考原作）。
      * 這也是「被天花板一路往下推」不會變成死亡螺旋的關鍵：
      * 被扎 −1、踩到下一階 +1，一來一往打平，真正扣血的是刺階。 */
-    if (step.kind !== KIND.SPIKE) heal(p, C.HEAL_ON_LAND, step.kind, events);
+    if (step.kind !== KIND.SPIKE) {
+      if (p.healBlock) p.healBlock = false;
+      else heal(p, C.HEAL_ON_LAND, step.kind, events);
+    }
     if (step.kind === KIND.SPRING) {
       p.vy = -C.SPRING_VY;
       p.onStep = null;

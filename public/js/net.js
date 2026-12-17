@@ -324,6 +324,7 @@
         p.onPlayer = sp.onPlayer || null;
         if (sp.ceilHits != null) p.ceilHits = sp.ceilHits;
         if (sp.ceilCool != null) p.ceilCool = sp.ceilCool;
+        if (sp.healBlock != null) p.healBlock = sp.healBlock;
       }
       if (snap.result) { m.result = snap.result; st.result = snap.result; }
     }

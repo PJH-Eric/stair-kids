@@ -128,7 +128,7 @@
         '、刺階 ' + p.spike + '%、假階 ' + p.fake + '%。';
     },
     'help.heal.h': '回血',
-    'help.heal.p': '踩到<b>不是刺</b>的階梯就回 1 顆愛心。所以一直穩穩往下踩是可以撐很久的，\n        但刺一次就扣好幾顆，回血追不上 —— 少踩到刺比踩得快更重要。',
+    'help.heal.p': '踩到<b>不是刺</b>的階梯就回 1 顆愛心。所以一直穩穩往下踩是可以撐很久的，\n        但刺一次就扣好幾顆，回血追不上 —— 少踩到刺比踩得快更重要。\n        簡單難度被天花板刺到後，下一次落地不回血。',
     'help.vs.h': '電腦對戰',
     'help.vs.ai': '<b>跟電腦對戰</b>：同一座樓梯、會互相推擠，也能站在對手頭上。電腦強度可跟隨遊戲難度，或選擇神話，玩家一死就結束。',
 
@@ -190,6 +190,7 @@
     'res.deepest': '到達最深世界',
     'res.best': '本機最深',
     'res.foeBest': '對手最深',
+    'res.byDepth': '以深度決勝：{name}多下 {n}\u00a0m',
 
     /* ---------- 暫停 ---------- */
     'pause.title': '暫停中',
@@ -384,7 +385,7 @@
         ' s (max ' + p.cap + 'x). ' + p.hurt + '. Spike steps ' + p.spike + '%, fake steps ' + p.fake + '%.';
     },
     'help.heal.h': 'Healing',
-    'help.heal.p': 'Landing on a step that is <b>not a spike</b> heals 1 heart. Steady stepping can last a long time, but one spike costs several hearts and healing cannot keep up. Avoiding spikes matters more than going fast.',
+    'help.heal.p': 'Landing on a step that is <b>not a spike</b> heals 1 heart. Steady stepping can last a long time, but one spike costs several hearts and healing cannot keep up. Avoiding spikes matters more than going fast. On Easy, the first landing after a ceiling hit does not heal.',
     'help.vs.h': 'Vs Computer',
     'help.vs.ai': '<b>Vs Computer</b>: share a staircase, bump each other, or stand on another kid’s head. The computer can match the game level or use Mythic, and the match ends when you fall.',
 
@@ -444,6 +445,7 @@
     'res.deepest': 'Deepest world',
     'res.best': 'Best on device',
     'res.foeBest': "Rival's best",
+    'res.byDepth': 'Deeper wins: {name} by {n}\u00a0m',
 
     'pause.title': 'Paused',
     'pause.resume': 'Resume',
@@ -650,7 +652,7 @@
         "、刺阶 " + p.spike + "%、假阶 " + p.fake + "%。";
     },
     "help.heal.h": "回血",
-    "help.heal.p": "踩到<b>不是刺</b>的阶梯就回 1 颗爱心。所以一直稳稳往下踩是可以撑很久的，\n        但刺一次就扣好几颗，回血追不上 —— 少踩到刺比踩得快更重要。",
+    "help.heal.p": "踩到<b>不是刺</b>的阶梯就回 1 颗爱心。所以一直稳稳往下踩是可以撑很久的，\n        但刺一次就扣好几颗，回血追不上 —— 少踩到刺比踩得快更重要。\n        简单难度被天花板刺到后，下一次落地不回血。",
     "help.vs.h": "电脑对战",
     "help.vs.ai": "<b>跟电脑对战</b>：同一座楼梯、会互相推挤，也能站在对手头上。电脑强度可跟随游戏难度，或选择神话，玩家一死就结束。",
     "hud.depth": "深度",
@@ -708,6 +710,7 @@
     "res.deepest": "到达最深世界",
     "res.best": "本机最深",
     "res.foeBest": "对手最深",
+    "res.byDepth": "以深度决胜：{name}多下 {n}\u00a0m",
     "pause.title": "暂停中",
     "pause.resume": "继续",
     "pause.restart": "重新开始",

@@ -921,7 +921,8 @@ button.soon-item:active { transform: translateY(2px); }
   .side-foe .side-row:not(.side-depth) { display: none; }
   .side-row { flex: 0 0 auto; gap: 4px; }
   .side-label { display: none; }              /* 標籤省掉，數字與圖示自己說明得夠清楚 */
-  .side-block { flex-direction: row; align-items: center; }
+  /* 不准壓縮：被擠扁的話 fitSideBar() 量到的是擠扁後的寬度，會誤判成放得下 */
+  .side-block { flex: 0 0 auto; flex-direction: row; align-items: center; }
   .side-depth strong { font-size: 21px; }
   .side-depth .unit { font-size: 12px; }
   /* 狀態列的優先序：深度 ＞ 血量 ＞ 速度倍率 ＞ 世界 ＞ 難度。

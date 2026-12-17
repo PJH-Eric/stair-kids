@@ -665,7 +665,8 @@ group('四段難度參數（規劃書 §1.7）');
     baby:   { scrollBase: 1.2, accelEvery: 30, accelRate: 0.05, scrollCap: 1.5, hp: 20, ceilInterval: null, spikeRate: 0.00, fakeRate: 0.00 },
     easy:   { scrollBase: 1.8, accelEvery: 22, accelRate: 0.08, scrollCap: 1.8, hp: 14, ceilInterval: 1.2, spikeRate: 0.06, fakeRate: 0.06 },
     normal: { scrollBase: 2.8, accelEvery: 20, accelRate: 0.12, scrollCap: 2.2, hp: 10, ceilInterval: 0.6, spikeRate: 0.15, fakeRate: 0.14 },
-    hard:   { scrollBase: 3.6, accelEvery: 18, accelRate: 0.15, scrollCap: 2.6, hp: 9, ceilInterval: 0.4, spikeRate: 0.24, fakeRate: 0.20 }
+    hard:   { scrollBase: 3.6, accelEvery: 18, accelRate: 0.15, scrollCap: 2.6, hp: 9, ceilInterval: 0.4, spikeRate: 0.24, fakeRate: 0.20 },
+    mythic: { scrollBase: 4.4, accelEvery: 15, accelRate: 0.18, scrollCap: 2.6, hp: 8, ceilInterval: 0.3, spikeRate: 0.30, fakeRate: 0.26 }
   };
   eq(Rules.DIFFICULTY_LIST.join(','), 'baby,easy,normal,hard,mythic', '五段難度：幼幼班／簡單／普通／困難／神話');
   for (const id in table) {
@@ -674,6 +675,25 @@ group('四段難度參數（規劃書 §1.7）');
     for (const k in want) if (got[k] !== want[k]) same = false;
     ok(same, id + '（' + got.name + '）的參數與規劃書一致',
       same ? '' : JSON.stringify({ want: want, got: got }));
+  }
+  ok(Rules.DIFFICULTY_LIST.every(id => Rules.DIFFICULTY[id].scrollBase * Rules.DIFFICULTY[id].scrollCap < C.CEIL_PUSH),
+    '每段難度的最高下捲速度都小於天花板推力');
+  for (const id of ['easy', 'normal']) {
+    /* 被天花板刺到 → 落地 → 再落地 */
+    const s = sandbox({ steps: [wide(3, 0, Stairs.C.FIELD_W), wide(9, 0, Stairs.C.FIELD_W)], at: [{ x: 6, y: 2 }] });
+    s.diff = Rules.DIFFICULTY[id];
+    const p = s.players[0];
+    p.hp = 5; p.hpMax = 14;
+    Rules.applyCeiling(s, p, p.y - C.PLAYER_H + 0.1, s.diff, C.STEP, []);
+    const hurt = p.hp;
+    const land = () => { for (let i = 0; i < 120 && !p.onStep; i++) Rules.stepMatch(s, {}, C.STEP_MS); };
+    land();
+    eq(p.hp, hurt + (id === 'easy' ? 0 : 1), id + '：被天花板刺到後第一次落地' + (id === 'easy' ? '不回血' : '照常回 1 顆'));
+    if (id === 'easy') {
+      p.onStep = null; p.y = 4; p.vy = 0;
+      land();
+      eq(p.hp, hurt + 1, 'easy：第二次落地恢復正常回血');
+    }
   }
   eq(Rules.DIFFICULTY.baby.hpAsNumber, true, '幼幼班 20 顆愛心改用「愛心＋數字」顯示');
   eq(Rules.DIFFICULTY.baby.endless, true, '幼幼班沒有終點，靠「結束這局」收局');

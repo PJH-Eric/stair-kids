@@ -1069,12 +1069,13 @@
       hudCache.speed = speed;
       sound.setTempo(s.scrollMul);
     }
-    if (force || s.world !== hudCache.world || compact !== hudCache.compactWorld) {
+    const shortWorld = compact || window.innerHeight >= window.innerWidth;
+    if (force || s.world !== hudCache.world || shortWorld !== hudCache.compactWorld) {
       const sc = Scenes.sceneFor(s.world);
       /* 直向只放世界名稱，「（第 N 層）」擠不下也不重要 */
-      els.hudWorld.textContent = compact ? sc.name : sc.name + T('hud.worldLayer', { n: s.world + 1 });
+      els.hudWorld.textContent = shortWorld ? sc.name : sc.name + T('hud.worldLayer', { n: s.world + 1 });
       hudCache.world = s.world;
-      hudCache.compactWorld = compact;
+      hudCache.compactWorld = shortWorld;
     }
     const nextAt = (s.world + 1) * Rules.C.MILESTONE;
     const left = Math.max(0, Math.ceil(nextAt - p.best));
@@ -1215,6 +1216,17 @@
     const subLine = () => T('res.sub', { diff: diffName(result.difficulty), scene: Scenes.sceneFor(me.world).name });
     const subExtra = () => (foe && foe.forfeit ? T('res.forfeitFoe', { name: foe.name }) : '') +
       (foe && me.forfeit ? T('res.forfeitMe') : '');
+    /* 先倒下的人也可能贏（比深度），不寫清楚會以為判錯。平手與斷線判輸不適用。 */
+    const depthLine = () => {
+      const a = result.players[0], b = result.players[1];
+      if (result.draw || a.forfeit || b.forfeit) return '';
+      const champ = a.id === result.winner ? a : b;
+      const gap = champ.depth - (champ === a ? b : a).depth;
+      if (!(gap > 1e-6)) return '';                /* 深度一樣是比存活時間 */
+      const whole = champ.meters - (champ === a ? b : a).meters;
+      return '<div class="result-line">' +
+        T('res.byDepth', { name: esc(champ.name), n: whole || Math.max(0.1, gap).toFixed(1) }) + '</div>';
+    };
     if (foe) {
       const RING = ['#4F86D6', '#F2545B'];
       const cards = result.players.slice(0, 2).map((p, i) => {
@@ -1232,6 +1244,7 @@
       }).join('<span class="rh-vs" aria-hidden="true">VS</span>');
       els.resultHero.innerHTML =
         '<div class="rh-versus">' + cards + '</div>' +
+        depthLine() +
         '<div class="result-line">' + subLine() + subExtra() + '</div>';
     } else {
       const mood = saved.record || result.endedBy === 'manual' ? 'happy' : 'dizzy';
