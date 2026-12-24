@@ -985,6 +985,7 @@
     let rec = { unlocked: [] };
     if (!recordedResults.has(result)) {
       recordedResults.add(result);
+      void Playables.sendScore(saved.best.depth);
       rec = StairRecords.record({
         matchId: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
         mode: foe ? 'ai' : 'solo',
