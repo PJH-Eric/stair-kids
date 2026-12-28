@@ -15,6 +15,7 @@ function validate(cfg, gaId) {
     throw new Error('siteUrl 必須是遊戲自己的 HTTPS 網址，並以 / 結尾');
   }
   if (cfg.lobbyUrl !== 'https://pjh-eric.github.io/game-lobby/') throw new Error('lobbyUrl 格式錯誤');
+  if (!/^\d+-\d+$/.test(cfg.players)) throw new Error('players 格式錯誤');
   if (cfg.title.length > 40 || cfg.description.length < 40 || cfg.description.length > 120) throw new Error('SEO 文案長度錯誤');
   if (!/^G-[A-Z0-9]+$/.test(gaId)) throw new Error('GA_MEASUREMENT_ID 格式錯誤');
   if (cfg.ogImage && !/^https:\/\//.test(cfg.ogImage)) throw new Error('ogImage 必須是 HTTPS 網址');
@@ -36,10 +37,33 @@ function inject(root, env = process.env) {
   html = html.replace(/<!--SEO:HEAD-->[\s\S]*?<!--SEO:END-->/, MARK)
     .replace(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>\s*/gi, '')
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, () => '<title>' + esc(cfg.title) + '</title>');
+  const guide = JSON.parse(fs.readFileSync(path.join(root, 'seo.gameplay.json'), 'utf8'));
+  const guideMarker = /<!--SEO:GAMEPLAY-->[\s\S]*?<!--SEO:GAMEPLAY:END-->/g;
+  if ((html.match(guideMarker) || []).length !== 1) throw new Error('缺少唯一的 SEO:GAMEPLAY 區塊');
+  const guides = ['zh-Hant', 'zh-Hans', 'en'].map(lang => {
+    const g = guide[lang];
+    const keys = ['heading', 'summary', 'controls', 'classicTitle', 'classic', 'onlineTitle', 'online'];
+    if (!g || keys.some(key => !g[key])) throw new Error('玩法說明不完整 ' + lang);
+    return [
+      '<details class="home-guide" lang="' + lang + '">',
+      '<summary>' + esc(g.heading) + '</summary>',
+      '<p>' + esc(g.summary) + '</p><p>' + esc(g.controls) + '</p>',
+      '<h2>' + esc(g.classicTitle) + '</h2><p>' + esc(g.classic) + '</p>',
+      '<h2>' + esc(g.onlineTitle) + '</h2><p>' + esc(g.online) + '</p>',
+      '</details>'
+    ].join('\n');
+  });
+  html = html.replace(guideMarker, () => ['<!--SEO:GAMEPLAY-->', ...guides, '<!--SEO:GAMEPLAY:END-->'].join('\n'));
+  const [minValue, maxValue] = cfg.players.split('-').map(Number);
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'WebApplication',
+    '@context': 'https://schema.org', '@type': ['WebApplication', 'VideoGame'],
+    '@id': cfg.siteUrl + '#game', alternateName: [guide.en.name, guide['zh-Hans'].name],
+    isAccessibleForFree: true, gamePlatform: 'Web browser',
+    numberOfPlayers: { '@type': 'QuantitativeValue', minValue, maxValue },
+    playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'],
+    featureList: guide['zh-Hant'].modes,
     name: cfg.title.split('｜')[0], url: cfg.siteUrl, description: cfg.description,
-    applicationCategory: 'GameApplication', operatingSystem: 'Any', inLanguage: 'zh-Hant',
+    applicationCategory: 'GameApplication', operatingSystem: 'Any', inLanguage: Object.keys(guide),
     genre: cfg.genre, offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' },
     image: cfg.ogImage || undefined, thumbnailUrl: cfg.ogImage || undefined,
     isPartOf: { '@type': 'WebSite', url: cfg.lobbyUrl }

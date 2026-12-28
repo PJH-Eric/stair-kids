@@ -486,3 +486,13 @@ body {
 @media (min-width: 700px) and (min-height: 700px) {
   #screen-home .home-buttons { width: min(470px, 100%); }
 }
+
+/* 首頁玩法說明隨語言切換，無 JavaScript 時顯示繁中。 */
+.home-guide { display: none; width: min(100%, 390px); color: #64422f; text-align: left; line-height: 1.65; }
+html[lang="zh-Hant"] .home-guide[lang="zh-Hant"],
+html[lang="zh-Hans"] .home-guide[lang="zh-Hans"],
+html[lang="en"] .home-guide[lang="en"] { display: block; }
+.home-guide summary { cursor: pointer; text-align: center; padding: 12px 0; font-weight: 700; }
+.home-guide[open] { background: #fffaf1; border-radius: 16px; padding: 0 16px 12px; }
+.home-guide h2 { font-size: 16px; margin: 12px 0 4px; }
+.home-guide p { font-size: 14px; margin: 4px 0; }

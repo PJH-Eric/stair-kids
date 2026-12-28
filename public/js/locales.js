@@ -11,8 +11,8 @@
 
   var zh = {
     /* ---------- 共用 ---------- */
-    'meta.title': "小朋友下樓梯｜免費單人挑戰・線上雙人對戰",
-    'meta.desc': "小朋友下樓梯，左右閃躲、一路向下！踩穩階梯、避開尖刺與天花板，挑戰自己的最深紀錄。免費免下載，支援單人挑戰、電腦對戰、線上雙人競賽與觀戰，手機、平板、電腦隨時開玩。",
+    'meta.title': "小朋友下樓梯｜免費線上遊戲・經典模式與雙人對戰",
+    'meta.desc': "免費玩小朋友下樓梯，手機、電腦開啟網頁就能玩。按「快速開始」挑戰經典模式，從簡單一路下到 1,200 公尺的神話難度。也能開房邀請好友線上雙人對戰，或和電腦比誰下得更深。",
     'lang.switchTo': '切換成英文',
     'common.playerName': '小玩家',
     'fmt.range': '{a}～{b}',
@@ -440,8 +440,8 @@
   };
 
   var en = {
-    'meta.title': 'Stair Kids | Free Solo & Online 2-Player Game',
-    'meta.desc': 'Move left and right, land on platforms and dodge spikes and the ceiling. Play Stair Kids free in your browser: solo, against the computer or with a friend online. No download needed.',
+    'meta.title': "Stair Kids | Free Classic & Online 2-Player Game",
+    'meta.desc': "Play Stair Kids free on mobile or desktop. Dodge spikes in Classic mode, reach Mythic at 1,200 m or invite a friend to an online two-player match.",
     'lang.switchTo': 'Switch to Traditional Chinese',
     'common.playerName': 'Player',
     'fmt.range': '{a}–{b}',
@@ -935,8 +935,8 @@
 // 由繁體中文介面字典轉換；動態參數（暱稱、分數等）維持原值。
 (function (root) {
   var hans = {
-    "meta.title": "小朋友下楼梯｜免费单人挑战・线上双人对战",
-    "meta.desc": "小朋友下楼梯，左右闪躲、一路向下！踩稳阶梯、避开尖刺与天花板，挑战自己的最深纪录。免费免下载，支持单人挑战、电脑对战、线上双人竞赛与观战，手机、平板、电脑随时开玩。",
+    "meta.title": "小朋友下楼梯｜免费在线游戏・经典模式与双人对战",
+    "meta.desc": "免费玩小朋友下楼梯，手机、电脑打开网页就能玩。点击「快速开始」挑战经典模式，从简单一路下到 1,200 米的神话难度。也能开房邀请好友在线双人对战，或和电脑比谁下得更深。",
     "lang.switchTo": "切换成英文",
     "common.playerName": "小玩家",
     "fmt.range": "{a}～{b}",

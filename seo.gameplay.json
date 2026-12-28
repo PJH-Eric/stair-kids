@@ -1,38 +1,56 @@
 {
   "zh-Hant": {
     "name": "小朋友下樓梯",
-    "summary": "一直往下踩到新的階梯，別被追上來的天花板頂到，也別掉出畫面外。",
+    "summary": "左右移動，從平台邊緣落到下一層。先看好落腳點，避開尖刺、會崩塌的假階和頭頂的天花板。",
     "modes": [
+      "經典模式",
       "幼幼班",
       "單機挑戰",
       "電腦對戰",
       "線上房間",
       "觀戰"
     ],
-    "controls": "只有左右兩個方向（← → 或 A D），沒有跳"
+    "controls": "手機按住左、右方向鍵，放開就停。電腦用 ← → 或 A、D 鍵。角色會自動落下，不用按跳躍鍵。",
+    "heading": "小朋友下樓梯怎麼玩？",
+    "classicTitle": "經典模式怎麼升級？",
+    "classic": "按「快速開始」就能單人挑戰。前 20 公尺沒有刺階和假階。從簡單起步，200 公尺進入普通，600 公尺進入困難，1,200 公尺進入神話，2,000 公尺達到最高速。",
+    "onlineTitle": "怎麼和朋友雙人對戰？",
+    "online": "選「跟別人玩」進入線上大廳，建立房間後分享邀請連結。房主可選經典模式，兩人準備好後由房主開局。也能選擇跟電腦對戰或觀戰。"
   },
   "zh-Hans": {
     "name": "小朋友下楼梯",
-    "summary": "一直往下踩到新的阶梯，别被追上来的天花板顶到，也别掉出画面外。",
+    "summary": "左右移动，从平台边缘落到下一层。先看好落脚点，避开尖刺、会塌陷的假阶和头顶的天花板。",
     "modes": [
+      "经典模式",
       "幼幼班",
       "单机挑战",
       "电脑对战",
       "线上房间",
       "观战"
     ],
-    "controls": "只有左右两个方向（← → 或 A D），没有跳"
+    "controls": "手机按住左、右方向键，松开就停。电脑用 ← → 或 A、D 键。角色会自动落下，不用按跳跃键。",
+    "heading": "小朋友下楼梯怎么玩？",
+    "classicTitle": "经典模式怎么升级？",
+    "classic": "点击「快速开始」就能单人挑战。前 20 米没有刺阶和假阶。从简单起步，200 米进入普通，600 米进入困难，1,200 米进入神话，2,000 米达到最高速度。",
+    "onlineTitle": "怎么和朋友双人对战？",
+    "online": "选「跟别人玩」进入线上大厅，创建房间后分享邀请链接。房主可选经典模式，两人准备好后由房主开局。也能选择跟电脑对战或观战。"
   },
   "en": {
     "name": "Stair Kids",
-    "summary": "Keep stepping down onto new stairs. Do not get squished by the ceiling or fall off the screen.",
+    "summary": "Move left or right to drop off a platform onto the next one. Look ahead for a safe landing and avoid spikes, crumbling steps and the ceiling.",
     "modes": [
+      "Classic Mode",
       "Little Kids Mode",
       "Solo Challenge",
       "vs Computer",
       "Online Room",
       "Spectate"
     ],
-    "controls": "Only two directions (← → or A D). No jumping"
+    "controls": "Hold the left or right button on mobile. Use the arrow keys or A and D on a keyboard. Release to stop. You fall automatically.",
+    "heading": "How do you play Stair Kids?",
+    "classicTitle": "How does Classic mode get harder?",
+    "classic": "Choose Quick Start to play solo. The first 20 m have no spiked or fake steps. Start on Easy, reach Normal at 200 m, Hard at 600 m and Mythic at 1,200 m. Speed peaks at 2,000 m.",
+    "onlineTitle": "How do I play with a friend?",
+    "online": "Open the online lobby, create a room and share the invite link. The host can select Classic and start when both players are ready. You can also play against the computer or spectate."
   }
 }

@@ -30,6 +30,7 @@ try {
   fs.mkdirSync(path.join(temp, 'public'));
   fs.writeFileSync(path.join(temp, 'seo.config.json'), JSON.stringify(cfg), 'utf8');
   fs.writeFileSync(path.join(temp, 'public/index.html'), source, 'utf8');
+  fs.copyFileSync(path.join(root, 'seo.gameplay.json'), path.join(temp, 'seo.gameplay.json'));
   inject(temp, {});
   const built = fs.readFileSync(path.join(temp, 'public/index.html'), 'utf8');
   assert.equal((built.match(/name="description"/g) || []).length, 1);
@@ -39,6 +40,14 @@ try {
   assert.ok(built.includes('name="twitter:card"'));
   const ld = JSON.parse(built.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld.url, cfg.siteUrl);
+  assert.ok(ld['@type'].includes('VideoGame') && ld['@type'].includes('WebApplication'));
+  assert.deepEqual(ld.inLanguage, ['zh-Hant', 'zh-Hans', 'en']);
+  assert.equal(ld.numberOfPlayers.maxValue, 2);
+  assert.equal(ld.isAccessibleForFree, true);
+  assert.ok(ld.featureList.includes('經典模式'));
+  assert.equal((built.match(/<details class="home-guide"/g) || []).length, 3);
+  assert.ok(built.includes('1,200 公尺進入神話') && built.includes('2,000 公尺達到最高速'));
+  assert.ok(built.includes('<title>' + cfg.title + '</title>'));
   if (cfg.ogImage) {
     assert.equal(ld.image, cfg.ogImage);
     assert.equal(ld.thumbnailUrl, cfg.ogImage);
