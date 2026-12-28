@@ -1078,9 +1078,10 @@
       const sc = Scenes.sceneFor(s.world);
       /* 直向只放世界名稱，「（第 N 層）」擠不下也不重要 */
       els.hudWorld.textContent = shortWorld ? sc.name : sc.name + T('hud.worldLayer', { n: s.world + 1 });
-      els.hudDiff.textContent = s.difficulty === 'classic'
-        ? diffName('classic') + ' · ' + diffName(Rules.classicLevel(s.world * Rules.C.MILESTONE))
-        : diffName(s.difficulty);
+      els.hudDiff.textContent = diffName(s.difficulty);
+      if (s.difficulty === 'classic') {
+        els.hudDiff.textContent += ' · −' + Rules.classicDamage(s.world * Rules.C.MILESTONE) + ' ♥';
+      }
       hudCache.world = s.world;
       hudCache.compactWorld = shortWorld;
     }

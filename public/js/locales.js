@@ -12,7 +12,7 @@
   var zh = {
     /* ---------- 共用 ---------- */
     'meta.title': "小朋友下樓梯｜免費線上遊戲・經典模式與雙人對戰",
-    'meta.desc': "免費玩小朋友下樓梯，手機、電腦開啟網頁就能玩。按「快速開始」挑戰經典模式，從簡單一路下到 1,200 公尺的神話難度。也能開房邀請好友線上雙人對戰，或和電腦比誰下得更深。",
+    'meta.desc': "免費玩小朋友下樓梯，手機、電腦開啟網頁就能玩。按「快速開始」挑戰經典模式，越往下，畫面下捲越快、刺階越多、刺傷扣的愛心也越多。也能開房邀請好友線上雙人對戰，或和電腦比誰下得更深。",
     'lang.switchTo': '切換成英文',
     'common.playerName': '小玩家',
     'fmt.range': '{a}～{b}',
@@ -50,7 +50,7 @@
     'char.yuan': '圓圓', 'char.bobo': '波波', 'char.dodo': '豆豆', 'char.tao': '桃桃',
     'char.mimi': '小米', 'char.shu': '阿樹', 'char.hai': '阿海', 'char.xing': '星星',
     'diff.baby': '幼幼班', 'diff.classic': '經典', 'diff.progressive': '難度循序漸進',
-    'diff.note.classic': '前 20 公尺沒有刺階和假階。速度隨深度提升。從簡單開始，200 公尺進入普通、600 公尺進入困難、1,200 公尺進入神話，2,000 公尺達到最高速。',
+    'diff.note.classic': '前 20 公尺沒有刺階和假階。越往下，畫面下捲越快，刺階越常出現。碰到尖刺先扣 1 顆心，累計到 200、600、1,200、2,000 公尺時各多扣 1 顆，最多扣 5 顆。',
     'diff.easy': '簡單', 'diff.normal': '普通', 'diff.hard': '困難', 'diff.mythic': '神話',
     'scene.kindergarten': '幼稚園', 'scene.park': '公園', 'scene.seaside': '海邊',
     'scene.forest': '森林', 'scene.candy': '糖果屋', 'scene.station': '太空站',
@@ -441,7 +441,7 @@
 
   var en = {
     'meta.title': "Stair Kids | Free Classic & Online 2-Player Game",
-    'meta.desc': "Play Stair Kids free on mobile or desktop. Dodge spikes in Classic mode, reach Mythic at 1,200 m or invite a friend to an online two-player match.",
+    'meta.desc': "Play Stair Kids free on mobile or desktop. Dodge increasingly frequent spikes as Classic mode speeds up, or invite a friend to an online two-player match.",
     'lang.switchTo': 'Switch to Traditional Chinese',
     'common.playerName': 'Player',
     'fmt.range': '{a}–{b}',
@@ -476,7 +476,7 @@
     'char.yuan': 'Dot', 'char.bobo': 'Bobo', 'char.dodo': 'Dodo', 'char.tao': 'Peachy',
     'char.mimi': 'Mimi', 'char.shu': 'Oakie', 'char.hai': 'Wavey', 'char.xing': 'Starry',
     'diff.baby': 'Tiny Tots', 'diff.classic': 'Classic', 'diff.progressive': 'Gets harder over time',
-    'diff.note.classic': 'No spiked or fake steps for 20 m. Speed increases with depth. Start on Easy, reach Normal at 200 m, Hard at 600 m and Mythic at 1,200 m. Top speed at 2,000 m.',
+    'diff.note.classic': 'No spiked or fake steps for the first 20 m. As you descend, scrolling speeds up and spikes become more frequent. Spikes cost 1 heart at first, then 1 more at 200, 600, 1,200 and 2,000 m, up to 5 hearts.',
     'diff.easy': 'Easy', 'diff.normal': 'Normal', 'diff.hard': 'Hard', 'diff.mythic': 'Mythic',
     'scene.kindergarten': 'Kindergarten', 'scene.park': 'Park', 'scene.seaside': 'Seaside',
     'scene.forest': 'Forest', 'scene.candy': 'Candy House', 'scene.station': 'Space Station',
@@ -936,7 +936,7 @@
 (function (root) {
   var hans = {
     "meta.title": "小朋友下楼梯｜免费在线游戏・经典模式与双人对战",
-    "meta.desc": "免费玩小朋友下楼梯，手机、电脑打开网页就能玩。点击「快速开始」挑战经典模式，从简单一路下到 1,200 米的神话难度。也能开房邀请好友在线双人对战，或和电脑比谁下得更深。",
+    "meta.desc": "免费玩小朋友下楼梯，手机、电脑打开网页就能玩。点击「快速开始」挑战经典模式，越往下，画面下滚越快、刺阶越多、刺伤扣的爱心也越多。也能开房邀请好友在线双人对战，或和电脑比谁下得更深。",
     "lang.switchTo": "切换成英文",
     "common.playerName": "小玩家",
     "fmt.range": "{a}～{b}",
@@ -975,7 +975,7 @@
     "char.xing": "星星",
     "diff.baby": "幼幼班",
     'diff.classic': '经典', 'diff.progressive': '难度循序渐进',
-    'diff.note.classic': '前 20 米没有刺阶和假阶。速度随深度提升。从简单开始，200 米进入普通、600 米进入困难、1,200 米进入神话，2,000 米达到最高速。',
+    'diff.note.classic': '前 20 米没有刺阶和假阶。越往下，画面下滚越快，刺阶越常出现。碰到尖刺先扣 1 颗心，累计到 200、600、1,200、2,000 米时各多扣 1 颗，最多扣 5 颗。',
     "diff.easy": "简单",
     "diff.normal": "普通",
     "diff.hard": "困难",

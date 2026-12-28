@@ -310,7 +310,7 @@ group('鏡頭與保底下捲');
   near(Rules.scrollMultiplier(d, 100000), d.scrollCap, 1e-9, '倍率不會超過難度上限');
   for (const id of Rules.DIFFICULTY_LIST) {
     const dd = Rules.DIFFICULTY[id];
-    ok(Rules.scrollMultiplier(dd, 1e9) === dd.scrollCap, id + ' 的速度上限是 ' + dd.scrollCap + ' 倍');
+    ok(Math.abs(Rules.scrollMultiplier(dd, 1e9, 5000) - dd.scrollCap) < 1e-9, id + ' 的速度上限是 ' + dd.scrollCap + ' 倍');
   }
 }
 {
@@ -661,14 +661,24 @@ group('深度、里程碑與世界');
 /* ---------------------------------------------------------- */
 group('經典模式');
 {
-  for (const [i, id] of ['easy', 'normal', 'hard', 'mythic'].entries()) {
-    const depth = [0, 200, 600, 1200][i];
-    eq(Rules.classicLevel(depth), id, depth + ' 公尺進入 ' + id);
-    eq(Rules.classicLevel(depth + [200, 400, 600, 800][i] - 1), id, '不提前升級');
-    near(Rules.classicSpeed(depth), Rules.DIFFICULTY[id].scrollBase, 1e-9, '階段起速');
+  const d = Rules.DIFFICULTY.classic;
+  near(Rules.scrollMultiplier(d, 9999, 0), 1, 1e-9, '經典模式不按時間升級');
+  near(Rules.classicSpeed(0), 1.8, 1e-9, '初始下捲速度');
+  near(Rules.classicSpeed(2000), 11.44, 1e-9, '2000 公尺達到下捲上限');
+  near(Rules.classicSpeed(5000), 11.44, 1e-9, '深處維持下捲上限');
+  const depths = Array.from({ length: 2000 }, (_, i) => i + 1);
+  ok(depths.every(m => Rules.classicSpeed(m) > Rules.classicSpeed(m - 1)), '每公尺逐漸加速');
+  ok(depths.slice(20).every(m => Stairs.classicRates(m).spike > Stairs.classicRates(m - 1).spike),
+    '安全距離後刺階權重隨深度上升');
+  near(Stairs.classicRates(5000).spike, 0.30, 1e-9, '刺階權重有上限');
+  const match = Rules.createMatch({ difficulty: 'classic' }, 'classic-hit');
+  for (const [i, depth] of [200, 600, 1200, 2000].entries()) {
+    match.leadDepth = depth - 1;
+    eq(Rules.rollSpikeDamage(match, match.players[0], 'spike', depth - 1), i + 1, '門檻前傷害');
+    eq(Rules.rollSpikeDamage(match, match.players[0], 'spike', depth), i + 2, '跨越門檻當下的刺傷');
+    match.leadDepth = depth;
+    eq(Rules.rollSpikeDamage(match, match.players[0], 'ceil1'), i + 2, '天花板與刺階共用傷害');
   }
-  near(Rules.classicSpeed(2000), 4.4 * 2.6, 1e-9, '2000 公尺達到神話速度上限');
-  near(Rules.classicSpeed(5000), 4.4 * 2.6, 1e-9, '神話速度上限');
   const gen = Stairs.createGen('classic-test', 'classic');
   const start = Stairs.advance(gen, 20);
   ok(start.filter(s => s.depth <= 20).every(s => !['spike', 'fake'].includes(s.kind)), '開場無刺階或假階');
@@ -677,10 +687,8 @@ group('經典模式');
   const end = Stairs.advance(gen, 1550);
   const all = Stairs.advance(Stairs.createGen('classic-test', 'classic'), 1550);
   ok(JSON.stringify(start.concat(middle, end)) === JSON.stringify(all), '不同預載批次產生相同經典階梯');
-  for (const kind of ['spike', 'fake']) {
-    ok(mid[kind] > 0 && mid[kind] < gen.rates[kind] && gen.rates[kind] === Stairs.RATES.mythic[kind],
-      kind + ' 隨深度增加至神話上限');
-  }
+  ok(mid.spike > 0 && mid.spike < gen.rates.spike, '生成的刺階權重隨深度增加');
+  eq(mid.fake, gen.rates.fake, '假階權重維持固定');
 }
 group('難度參數（規劃書 §1.7）');
 {

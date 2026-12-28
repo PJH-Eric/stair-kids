@@ -134,19 +134,19 @@
     mythic: makeDifficulty('mythic', '神話', 4.4, 15, 0.18, 2.6, 8, 0.3,
       { spikeDamage: { base: [3, 4], deep: [4, 6] } })
   };
-  const mythicSpeed = DIFFICULTY.mythic.scrollBase * DIFFICULTY.mythic.scrollCap;
-  DIFFICULTY.classic = Object.assign({}, DIFFICULTY.easy, {
-    id: 'classic', name: '經典', versus: false, scrollCap: mythicSpeed / DIFFICULTY.easy.scrollBase
-  });
+  // 經典模式只依深度調整速度和刺傷，不套用其他難度的時間加速或天花板冷卻。
+  DIFFICULTY.classic = makeDifficulty('classic', '經典', 1.8, null, 0, 11.44 / 1.8, 14, 1.2,
+    { versus: false, ceilNoHeal: true });
 
-  // 每段平滑銜接下一級的起速，神話段結束後保持最高速。
   function classicSpeed(depth) {
-    const stage = Stairs.classicStage(depth);
-    const base = DIFFICULTY[stage.id].scrollBase;
-    const target = stage.id === 'mythic' ? mythicSpeed
-      : DIFFICULTY[Stairs.classicLevel(stage.start + stage.length)].scrollBase;
-    const progress = Math.min(1, (depth - stage.start) / stage.length);
-    return base + (target - base) * progress;
+    const d = DIFFICULTY.classic;
+    const t = clamp(depth / Stairs.CLASSIC_MAX_DEPTH, 0, 1);
+    return d.scrollBase * (1 + (d.scrollCap - 1) * t * (1 + t) / 2);
+  }
+
+  function classicDamage(depth) {
+    return 1 + Number(depth >= 200) + Number(depth >= 600) + Number(depth >= 1200)
+      + Number(depth >= Stairs.CLASSIC_MAX_DEPTH);
   }
 
   const DIFFICULTY_LIST = ['baby', 'classic', 'easy', 'normal', 'hard', 'mythic'];
@@ -408,7 +408,10 @@
    * base 是淺處、deep 是第 SPIKE_DEEP_WORLDS 個世界之後，中間線性內插。
    */
   function spikeDamageRange(diff, world) {
-    if (diff && diff.id === 'classic') diff = DIFFICULTY[Stairs.classicLevel((world || 0) * C.MILESTONE)];
+    if (diff && diff.id === 'classic') {
+      const hearts = classicDamage((world || 0) * C.MILESTONE);
+      return [hearts, hearts];
+    }
     const d = diff && diff.spikeDamage;
     if (!d) return [C.SPIKE_DAMAGE, C.SPIKE_DAMAGE];
     const k = clamp((world || 0) / C.SPIKE_DEEP_WORLDS, 0, 1);
@@ -423,7 +426,8 @@
    * 所以這裡不用亂數序列，而是把 seed ＋ 玩家 ＋ 這次事件揉成雜湊值取餘數。
    * 同一次事件不管算幾遍都是同一個數字，前後端也一定一致。
    */
-  function rollSpikeDamage(s, player, tag) {
+  function rollSpikeDamage(s, player, tag, contactDepth = player.y) {
+    if (s.difficulty === 'classic') return classicDamage(Math.max(s.leadDepth, contactDepth));
     const range = spikeDamageRange(s.diff, s.world);
     if (range[1] <= range[0]) return range[0];
     const h = RNG.hashSeed(s.seed + '|' + player.id + '|' + tag);
@@ -452,7 +456,8 @@
   /* ---------- 每一步 ---------- */
 
   /** 依經過時間算保底下捲的倍率（每 N 秒 +x%，到上限就停） */
-  function scrollMultiplier(diff, time) {
+  function scrollMultiplier(diff, time, depth = 0) {
+    if (diff.id === 'classic') return classicSpeed(depth) / diff.scrollBase;
     const stepsTaken = Math.floor(time / diff.accelEvery);
     return Math.min(diff.scrollCap, Math.pow(1 + diff.accelRate, stepsTaken));
   }
@@ -614,9 +619,7 @@
     }
 
     /* ---- 鏡頭：跟最深存活者，外加隨時間加快的保底下捲 ---- */
-    const classic = s.difficulty === 'classic';
-    const level = classic ? DIFFICULTY[Stairs.classicLevel(s.leadDepth)] : s.diff;
-    s.scrollMul = classic ? classicSpeed(s.leadDepth) / s.diff.scrollBase : scrollMultiplier(s.diff, s.time);
+    s.scrollMul = scrollMultiplier(s.diff, s.time, s.leadDepth);
     s.scrollSpeed = s.diff.scrollBase * s.scrollMul;
     let deepestAlive = null;
     for (const p of s.players) if (p.alive) deepestAlive = deepestAlive == null ? p.y : Math.max(deepestAlive, p.y);
@@ -633,7 +636,7 @@
     /* ---- 天花板 ---- */
     for (const p of s.players) {
       if (!p.alive) continue;
-      const pressed = applyCeiling(s, p, s.cameraTop, level, dt, events);
+      const pressed = applyCeiling(s, p, s.cameraTop, s.diff, dt, events);
       if (!pressed) continue;
       p.onPlayer = null;
       p.state = 'ceiling';
@@ -742,7 +745,7 @@
         p.stats.spikes++;
         step.flash = C.SPIKE_FLASH;    /* 這一階閃白光（純畫面，不影響規則） */
         events.push({ type: 'spike', player: p.id, step: step.id });
-        damage(p, rollSpikeDamage(s, p, step.id), 'spike', events);
+        damage(p, rollSpikeDamage(s, p, step.id, step.depth), 'spike', events);
       }
       return;
     }
@@ -848,7 +851,7 @@
     clampViewH, viewHForBox,
     makeStairs: Stairs.makeStairs,
     resolveLanding, resolvePush, applyCeiling, checkResult,
-    damage, heal, classicSpeed, classicLevel: Stairs.classicLevel, scrollMultiplier, stepById, overlapsX, feetSpan,
+    damage, heal, classicSpeed, classicDamage, scrollMultiplier, stepById, overlapsX, feetSpan,
     spikeDamageRange, rollSpikeDamage,
     worldSceneIndex, worldIsNight
   };

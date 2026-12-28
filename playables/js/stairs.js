@@ -87,23 +87,13 @@
    * 只有這兩個比例跟樓梯生成有關，所以放在生成器這邊當單一來源，
    * rules.js 的難度表直接讀這裡，避免兩邊各寫一份而漂移。
    */
-  const CLASSIC_STAGES = [
-    { id: 'easy', length: 200 },
-    { id: 'normal', length: 400 },
-    { id: 'hard', length: 600 },
-    { id: 'mythic', length: 800 }
-  ];
-  function classicStage(depth) {
-    let start = 0;
-    for (const stage of CLASSIC_STAGES) {
-      if (depth < start + stage.length || stage.id === 'mythic') {
-        return { id: stage.id, start, length: stage.length };
-      }
-      start += stage.length;
-    }
+  // 用階梯所在深度決定刺階權重，不受預載範圍或時間影響。
+  const CLASSIC_MAX_DEPTH = 2000;
+  function classicRates(depth) {
+    if (depth <= 20) return RATES.classic;
+    const progress = Math.min(1, (depth - 20) / (CLASSIC_MAX_DEPTH - 20));
+    return { spike: 0.06 + 0.24 * progress, fake: 0.06 };
   }
-
-  const classicLevel = depth => classicStage(depth).id;
 
   const RATES = {
     baby:   { spike: 0.00, fake: 0.00 },   /* 幼幼班：完全不出現 */
@@ -309,7 +299,7 @@
     const depth = gen.depth + gap;
     // 依每層深度計算，讓不同預載批次產生相同階梯。
     if (gen.classic) {
-      gen.rates = depth <= 20 ? RATES.classic : RATES[classicLevel(depth)];
+      gen.rates = classicRates(depth);
     }
     const span = reachSpan(gap);
     const isWide = layer % C.WIDE_EVERY === 0;
@@ -390,7 +380,7 @@
   }
 
   return {
-    KIND, KIND_LIST, SAFE_KINDS, RATES, C, classicStage, classicLevel,
+    KIND, KIND_LIST, SAFE_KINDS, RATES, C, CLASSIC_MAX_DEPTH, classicRates,
     createGen, nextLayer, advance, makeStairs,
     ratesOf, reachSpan, spanGap, x0Range, x0RangeAll, clearWallGaps
   };
