@@ -865,7 +865,9 @@
       const x0 = px(st.x0), x1 = px(st.x1);
       const w = x1 - x0;
       const y = py(st.depth, camTop);
-      const h = Math.max(8, view.scale * 0.42);
+      // 只加厚板身，尖刺與彈簧仍沿用原尺寸。
+      const baseH = Math.max(8, view.scale * 0.42);
+      const h = baseH * 1.08;
       const assist = opts.colorAssist;
 
       ctx.save();
@@ -908,7 +910,7 @@
         const stepW = Math.max(14, view.scale * 0.75);
         const n = Math.max(2, Math.round(w / stepW));
         const cw = w / n;
-        const tip = h * 1.05;
+        const tip = baseH * 1.05;
         const wob = opts.reduceMotion ? 0 : Math.sin(time * 3.5) * (tip * 0.06);
         for (let i = 0; i < n; i++) {
           const sx = x0 + i * cw;
@@ -970,26 +972,26 @@
       } else if (st.kind === 'spring') {
         /* 彈簧跳床：螺旋彈簧 ＋ 壓縮動畫 */
         const squash = st.squash ? Math.min(1, st.squash / 0.18) : 0;
-        const top = y + squash * h * 0.5;
+        const top = y + squash * baseH * 0.5;
         ctx.strokeStyle = scene.spring[1];
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         /* 螺旋：疊起來的半橢圓，被踩到時壓扁 */
-        const coilH = h * 1.25 * (1 - squash * 0.6);
+        const coilH = baseH * 1.25 * (1 - squash * 0.6);
         const turns = 3;
-        const cw = Math.min(w * 0.5, h * 2.2);
+        const cw = Math.min(w * 0.5, baseH * 2.2);
         const cx = x0 + w / 2;
         for (let i = 0; i < turns; i++) {
-          const cy = top + h * 0.55 + (i + 1) * (coilH / turns);
+          const cy = top + baseH * 0.55 + (i + 1) * (coilH / turns);
           ctx.beginPath();
           ctx.ellipse(cx, cy, cw / 2, coilH / turns * 0.72, 0, Math.PI * 0.08, Math.PI * 0.92);
           ctx.stroke();
         }
         ctx.beginPath();
-        ctx.moveTo(cx - cw / 2, top + h * 0.55);
-        ctx.lineTo(cx - cw / 2, top + h * 0.55 + coilH);
-        ctx.moveTo(cx + cw / 2, top + h * 0.55);
-        ctx.lineTo(cx + cw / 2, top + h * 0.55 + coilH);
+        ctx.moveTo(cx - cw / 2, top + baseH * 0.55);
+        ctx.lineTo(cx - cw / 2, top + baseH * 0.55 + coilH);
+        ctx.moveTo(cx + cw / 2, top + baseH * 0.55);
+        ctx.lineTo(cx + cw / 2, top + baseH * 0.55 + coilH);
         ctx.stroke();
         const g = ctx.createLinearGradient(0, top, 0, top + h);
         g.addColorStop(0, scene.spring[0]); g.addColorStop(1, scene.spring[1]);
