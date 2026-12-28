@@ -46,7 +46,7 @@ try {
   assert.equal(ld.isAccessibleForFree, true);
   assert.ok(ld.featureList.includes('經典模式'));
   assert.equal((built.match(/<details class="home-guide"/g) || []).length, 3);
-  assert.ok(built.includes('刺階越常出現') && built.includes('最多扣 5 顆'));
+  assert.ok(built.includes('150 公尺後加入翻轉階') && built.includes('最多扣 5 顆'));
   assert.ok(built.includes('<title>' + cfg.title + '</title>'));
   if (cfg.ogImage) {
     assert.equal(ld.image, cfg.ogImage);

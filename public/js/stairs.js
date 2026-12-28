@@ -84,20 +84,29 @@
 
   /**
    * 各難度的刺階／假階比例（規劃書 §1.7）。
-   * 只有這兩個比例跟樓梯生成有關，所以放在生成器這邊當單一來源，
+   * 固定難度設定刺階與假階比例，經典模式另依深度調整四種特殊階。
    * rules.js 的難度表直接讀這裡，避免兩邊各寫一份而漂移。
    */
-  // 用階梯所在深度決定刺階權重，不受預載範圍或時間影響。
+  // 用階梯所在深度決定特殊階權重，不受預載範圍或時間影響。
   const CLASSIC_MAX_DEPTH = 2000;
+  function classicWeight(depth, start, initial, cap) {
+    if (depth <= start) return 0;
+    const progress = Math.min(1, (depth - start) / (CLASSIC_MAX_DEPTH - start));
+    return initial + (cap - initial) * progress;
+  }
+
   function classicRates(depth) {
-    if (depth <= 20) return RATES.classic;
-    const progress = Math.min(1, (depth - 20) / (CLASSIC_MAX_DEPTH - 20));
-    return { spike: 0.06 + 0.24 * progress, fake: 0.06 };
+    return {
+      spike: classicWeight(depth, 20, 0.06, 0.30),
+      spring: classicWeight(depth, 40, 0.04, 0.13),
+      fake: classicWeight(depth, 80, 0.03, 0.16),
+      flip: classicWeight(depth, 150, 0.03, 0.11)
+    };
   }
 
   const RATES = {
     baby:   { spike: 0.00, fake: 0.00 },   /* 幼幼班：完全不出現 */
-    classic: { spike: 0, fake: 0 },
+    classic: classicRates(0),
     easy:   { spike: 0.06, fake: 0.06 },
     normal: { spike: 0.15, fake: 0.14 },
     hard:   { spike: 0.24, fake: 0.20 },
@@ -167,10 +176,10 @@
   function pickKind(gen, allowed) {
     const weight = {};
     weight[KIND.BELT] = C.BELT_RATE;
-    weight[KIND.SPRING] = C.SPRING_RATE;
+    weight[KIND.SPRING] = gen.rates.spring ?? C.SPRING_RATE;
     weight[KIND.SPIKE] = gen.rates.spike;
     weight[KIND.FAKE] = gen.rates.fake;
-    weight[KIND.FLIP] = C.FLIP_RATE;
+    weight[KIND.FLIP] = gen.rates.flip ?? C.FLIP_RATE;
     let special = 0;
     const items = [];
     for (const k of allowed) {

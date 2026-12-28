@@ -688,7 +688,12 @@ group('經典模式');
   const all = Stairs.advance(Stairs.createGen('classic-test', 'classic'), 1550);
   ok(JSON.stringify(start.concat(middle, end)) === JSON.stringify(all), '不同預載批次產生相同經典階梯');
   ok(mid.spike > 0 && mid.spike < gen.rates.spike, '生成的刺階權重隨深度增加');
-  eq(mid.fake, gen.rates.fake, '假階權重維持固定');
+  for (const [kind, startDepth, cap] of [['spring', 40, 0.13], ['fake', 80, 0.16], ['flip', 150, 0.11]]) {
+    eq(Stairs.classicRates(startDepth)[kind], 0, kind + ' 不提前出現');
+    ok(Stairs.classicRates(startDepth + 1)[kind] > 0 && mid[kind] < gen.rates[kind], kind + ' 逐漸增加');
+    near(Stairs.classicRates(3000)[kind], cap, 1e-9, kind + ' 深處權重上限');
+    ok(all.every(st => st.kind !== kind || st.depth > startDepth), kind + ' 生成深度符合限制');
+  }
 }
 group('難度參數（規劃書 §1.7）');
 {
