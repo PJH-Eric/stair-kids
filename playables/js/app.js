@@ -337,6 +337,7 @@
 
   /** 難度說明一律從規則核心算出來 —— 寫死的數字改了規則就會騙人（之前真的騙了） */
   function diffNote(id) {
+    if (id === 'classic') return T('diff.note.classic');
     const d = Rules.DIFFICULTY[id];
     if (!d) return '';
     if (d.ceilInterval == null) {
@@ -364,7 +365,7 @@
     /* 一行放一件事，卡片才不會在窄一點的螢幕上把「格/秒」折成兩行 */
     return ['<small>' + T('diff.hp', { n: d.hp }) + '</small>',
       '<small>' + T('diff.speed', { n: d.scrollBase }) + '</small>',
-      '<small class="diff-hurt">' + T('diff.spike', { n: rangeText(near) }) + '</small>'];
+      '<small class="diff-hurt">' + (id === 'classic' ? T('diff.progressive') : T('diff.spike', { n: rangeText(near) })) + '</small>'];
   }
 
   /** 對戰不開放幼幼班：不會死就分不出勝負（規劃書 §0.2） */
@@ -383,10 +384,7 @@
     /* 從一個人玩切到對戰時，如果原本選的是幼幼班就退回普通 */
     if (vs && !Rules.DIFFICULTY[G.difficulty].versus) G.difficulty = 'normal';
 
-    if (!els.nickname.dataset.dirty) {
-      els.nickname.value = store.nickname || '';
-      els.nickname.placeholder = Nicknames.random();
-    }
+    prepareNickname();
 
     renderIdCard();
     setIdEdit(els.idEditBtn.getAttribute('aria-expanded') === 'true');
@@ -480,6 +478,12 @@
     els.countdownTip.textContent = T(wantsPads() ? 'hud.tip.pads' : 'hud.tip.keys');
     store.seenHelp = true;
     Store.save(store);
+  }
+
+  function prepareNickname() {
+    if (els.nickname.dataset.dirty) return;
+    els.nickname.value = store.nickname || '';
+    els.nickname.placeholder = Nicknames.random();
   }
 
   function startMatch() {
@@ -903,6 +907,9 @@
       const sc = Scenes.sceneFor(s.world);
       /* 直向只放世界名稱，「（第 N 層）」擠不下也不重要 */
       els.hudWorld.textContent = shortWorld ? sc.name : sc.name + T('hud.worldLayer', { n: s.world + 1 });
+      els.hudDiff.textContent = s.difficulty === 'classic'
+        ? diffName('classic') + ' · ' + diffName(Rules.classicLevel(s.world * Rules.C.MILESTONE))
+        : diffName(s.difficulty);
       hudCache.world = s.world;
       hudCache.compactWorld = shortWorld;
     }
@@ -938,7 +945,6 @@
     if (force) {
       els.sideFoe.hidden = !foe;
       if (els.hudFoeLabel) els.hudFoeLabel.textContent = T('hud.foe');
-      els.hudDiff.textContent = diffName(s.difficulty);
       els.hudNet.textContent = netLabel();
       const rec = store.records[s.difficulty];
       els.hudBest.textContent = rec && rec.depth ? T('hud.best', { n: rec.depth }) : T('hud.noBest');
@@ -1467,6 +1473,7 @@
       '<figure>' + SvgUI.ceilingIcon(true) + '<figcaption>' + T('help.ceil.cloud') + '</figcaption></figure>';
 
     els.helpDiff.innerHTML = Rules.DIFFICULTY_LIST.map(id => {
+      if (id === 'classic') return '<li>' + diffName(id) + ' · ' + diffNote(id) + '</li>';
       const d = Rules.DIFFICULTY[id];
       /* 傷害是範圍，而且越往下玩越痛，所以淺處與深處都寫出來 */
       const near = Rules.spikeDamageRange(d, 0);
@@ -1556,6 +1563,13 @@
     sound.play('click');
     G.mode = 'ai';
     goto('setup');
+  });
+  $('#btn-quick-start').addEventListener('click', () => {
+    sound.unlock();
+    G.mode = 'solo';
+    G.difficulty = 'classic';
+    prepareNickname();
+    startMatch();
   });
   els.start.addEventListener('click', () => { sound.unlock(); startMatch(); });
   els.again.addEventListener('click', () => {

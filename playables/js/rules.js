@@ -134,7 +134,22 @@
     mythic: makeDifficulty('mythic', '神話', 4.4, 15, 0.18, 2.6, 8, 0.3,
       { spikeDamage: { base: [3, 4], deep: [4, 6] } })
   };
-  const DIFFICULTY_LIST = ['baby', 'easy', 'normal', 'hard', 'mythic'];
+  const mythicSpeed = DIFFICULTY.mythic.scrollBase * DIFFICULTY.mythic.scrollCap;
+  DIFFICULTY.classic = Object.assign({}, DIFFICULTY.easy, {
+    id: 'classic', name: '經典', versus: false, scrollCap: mythicSpeed / DIFFICULTY.easy.scrollBase
+  });
+
+  // 每段平滑銜接下一級的起速，神話段結束後保持最高速。
+  function classicSpeed(depth) {
+    const stage = Stairs.classicStage(depth);
+    const base = DIFFICULTY[stage.id].scrollBase;
+    const target = stage.id === 'mythic' ? mythicSpeed
+      : DIFFICULTY[Stairs.classicLevel(stage.start + stage.length)].scrollBase;
+    const progress = Math.min(1, (depth - stage.start) / stage.length);
+    return base + (target - base) * progress;
+  }
+
+  const DIFFICULTY_LIST = ['baby', 'classic', 'easy', 'normal', 'hard', 'mythic'];
 
   const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
   const EPS = 1e-9;
@@ -393,6 +408,7 @@
    * base 是淺處、deep 是第 SPIKE_DEEP_WORLDS 個世界之後，中間線性內插。
    */
   function spikeDamageRange(diff, world) {
+    if (diff && diff.id === 'classic') diff = DIFFICULTY[Stairs.classicLevel((world || 0) * C.MILESTONE)];
     const d = diff && diff.spikeDamage;
     if (!d) return [C.SPIKE_DAMAGE, C.SPIKE_DAMAGE];
     const k = clamp((world || 0) / C.SPIKE_DEEP_WORLDS, 0, 1);
@@ -598,7 +614,9 @@
     }
 
     /* ---- 鏡頭：跟最深存活者，外加隨時間加快的保底下捲 ---- */
-    s.scrollMul = scrollMultiplier(s.diff, s.time);
+    const classic = s.difficulty === 'classic';
+    const level = classic ? DIFFICULTY[Stairs.classicLevel(s.leadDepth)] : s.diff;
+    s.scrollMul = classic ? classicSpeed(s.leadDepth) / s.diff.scrollBase : scrollMultiplier(s.diff, s.time);
     s.scrollSpeed = s.diff.scrollBase * s.scrollMul;
     let deepestAlive = null;
     for (const p of s.players) if (p.alive) deepestAlive = deepestAlive == null ? p.y : Math.max(deepestAlive, p.y);
@@ -615,7 +633,7 @@
     /* ---- 天花板 ---- */
     for (const p of s.players) {
       if (!p.alive) continue;
-      const pressed = applyCeiling(s, p, s.cameraTop, s.diff, dt, events);
+      const pressed = applyCeiling(s, p, s.cameraTop, level, dt, events);
       if (!pressed) continue;
       p.onPlayer = null;
       p.state = 'ceiling';
@@ -829,7 +847,7 @@
     clampViewH, viewHForBox,
     makeStairs: Stairs.makeStairs,
     resolveLanding, resolvePush, applyCeiling, checkResult,
-    damage, heal, scrollMultiplier, stepById, overlapsX, feetSpan,
+    damage, heal, classicSpeed, classicLevel: Stairs.classicLevel, scrollMultiplier, stepById, overlapsX, feetSpan,
     spikeDamageRange, rollSpikeDamage,
     worldSceneIndex, worldIsNight
   };

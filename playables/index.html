@@ -46,8 +46,12 @@
       </p>
       <p class="home-keys" id="home-keys" data-i18n-html="home.keys">只有 <span class="kbd">←</span> <span class="kbd">→</span> 兩個方向（或 <span class="kbd">A</span> <span class="kbd">D</span>），沒有跳</p>
       <div class="home-buttons">
-        <button class="big-btn primary home-mode solo" type="button" data-go="setup">
-          <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9" fill="#fff"/><path d="M8 42c1-10 7-15 16-15s15 5 16 15z" fill="#fff"/></svg></span>
+        <button id="btn-quick-start" class="big-btn primary home-mode quick" type="button">
+          <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 9Q13 5 17 7L41 22Q44 24 41 26L17 41Q13 43 13 39Z" fill="currentColor"/></svg></span>
+          <span class="mode-txt"><b data-i18n="home.quick">快速開始</b><small data-i18n="home.quick.sub">單人經典模式・難度循序漸進</small></span>
+        </button>
+        <button class="big-btn home-mode solo" type="button" data-go="setup">
+          <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="9" fill="#cf692c"/><path d="M8 42c1-10 7-15 16-15s15 5 16 15z" fill="#cf692c"/></svg></span>
           <span class="mode-txt"><b data-i18n="home.solo">一個人玩</b><small data-i18n="home.solo.sub">挑戰自己的最深紀錄</small></span>
         </button>
         <button class="big-btn home-mode versus" type="button" data-go="versus">

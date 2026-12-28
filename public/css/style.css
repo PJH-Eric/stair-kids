@@ -1253,7 +1253,7 @@ button.soon-item:active { transform: translateY(2px); }
 .spec svg { display: block; border-radius: 50%; }
 .spec.is-off { opacity: .5; }
 
-.room-diff { display: flex; gap: 6px; }
+.room-diff { display: flex; flex-wrap: wrap; gap: 6px; }
 .diff-btn {
   font: inherit;
   font-weight: 700;
@@ -1769,6 +1769,6 @@ body[data-pads="right"] .pad-left { left: auto; right: calc(18px + var(--safe-r)
 
 .setup-actions { position: static; }
 @media (min-width: 780px) and (min-height: 600px) {
-  .setup-diff .diff-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .setup-diff .diff-picker { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .setup-diff .diff-opt { min-width: 0; padding-inline: 4px; }
 }

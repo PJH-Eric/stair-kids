@@ -270,6 +270,7 @@
       m.cameraTop = snap.cameraTop;
       m.scrollMul = snap.scrollMul;
       m.world = snap.world;
+      if (m.difficulty === 'classic') m.leadDepth = Math.max(0, ...snap.players.map(p => p.best));
 
       /* 樓梯：本地自己也會長出一模一樣的（id 由 seed 決定），所以照 id 併，不會重複 */
       if (snap.steps) {

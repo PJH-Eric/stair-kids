@@ -156,10 +156,15 @@ group('準備、難度與開局');
   ok(!!hub.updateRoom(r.id, 'B', { difficulty: 'hard' }).error, '不是房主不能改難度');
   ok(!hub.updateRoom(r.id, 'A', { difficulty: 'hard' }).error, '房主可以改難度');
   ok(r.difficulty === 'hard', '難度真的改了');
+  ok(!hub.updateRoom(r.id, 'A', { difficulty: 'classic' }).error && r.difficulty === 'classic', '房主可改成經典');
   ok(!!hub.updateRoom(r.id, 'A', { difficulty: 'baby' }).error, '對戰不開放幼幼班');
   hub.setReady(r.id, 'A', true);
   hub.updateRoom(r.id, 'A', { difficulty: 'easy' });
   ok(!hub.allReady(r), '改難度會把準備狀態重設（條件變了要重新確認）');
+}
+{
+  const { room } = playingRoom('classic');
+  ok(room.match.difficulty === 'classic' && room.match.players.length === 2, '雙人經典模式開局');
 }
 {
   /* 每一局都換新的樓梯 seed */

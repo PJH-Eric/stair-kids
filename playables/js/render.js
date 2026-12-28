@@ -35,8 +35,8 @@
     switch (style) {
       case 'bob':      /* 妹妹頭 */
         return '<path d="M20 40q0-28 30-28t30 28q0 6-2 10 -6-14-28-14t-28 14q-2-4-2-10z" fill="url(#' + c + '-hair)"/>' +
-               '<path d="M18 40q2 16 4 24 -8-6-8-18 0-4 4-6z" fill="url(#' + c + '-hair)"/>' +
-               '<path d="M82 40q-2 16-4 24 8-6 8-18 0-4-4-6z" fill="url(#' + c + '-hair)"/>';
+               '<path d="M18 40L22 34L22 64 -8-6-8-18 0-4 4-6z" fill="url(#' + c + '-hair)"/>' +
+               '<path d="M82 40L78 34L78 64 8-6 8-18 0-4-4-6z" fill="url(#' + c + '-hair)"/>';
       case 'twin':     /* 雙馬尾 */
         return '<path d="M20 40q0-28 30-28t30 28q0 5-2 9 -8-13-28-13t-28 13q-2-4-2-9z" fill="url(#' + c + '-hair)"/>' +
                '<ellipse cx="12" cy="52" rx="9" ry="16" fill="url(#' + c + '-hair)"/>' +
@@ -63,6 +63,40 @@
     }
   }
 
+  function hairDetail(char) {
+    const detail = {
+      bob: '<path d="M25 38Q30 20 46 23L40 35L36 31L34 38Z" fill="' + char.hairColor + '"/><path d="M65 24l8 7m-12-3 8 7" stroke="#ffc3d7" stroke-width="3.5"/>',
+      twin: '<path d="M12 40l10 2m56 0 10-2" stroke="' + char.shirt + '" stroke-width="6"/><path d="M7 51l1-4m84 0 1 4" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>',
+      short: '<path d="M28 34Q42 11 69 26Q61 33 48 37L51 31Q40 36 28 34" fill="' + char.hairColor + '"/>',
+      curly: '<path d="M21 23q1-5 6-4m12-4q1-5 7-5m11 6q2-5 7-4" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>',
+      bun: '<path d="M41 14q9 4 18 0" stroke="' + char.accent + '" stroke-width="4" fill="none"/><path d="M43 6q2-5 7-5" stroke="#fff" opacity=".32" stroke-width="3" fill="none"/>',
+      pony: '<path d="M76 34l-2 8" stroke="' + char.shirt + '" stroke-width="6"/><path d="M83 42q5 5 6 12" stroke="#fff" opacity=".3" stroke-width="3" fill="none"/>',
+      wave: '<path d="M30 32q9-10 19-5t18-1" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="4"/>',
+      buzz: '<path d="M34 32l2-4m6 3 2-4m6 3 2-4" stroke="#fff" opacity=".2" stroke-width="2.5"/>'
+    };
+    return '<g stroke-linecap="round">' + detail[char.hair] +
+      '<path d="M32 24q5-5 13-6m6 0 3 .4" stroke="#fff" stroke-opacity=".24" stroke-width="3.5" fill="none"/></g>';
+  }
+
+  function outfitDetail(char) {
+    const collar = '<path d="M32 72q9 0 18 5 9-5 18-5-3 18-18 8-15 10-18-8" fill="#fff9ee"/>';
+    switch (char.top) {
+      case 'dress':
+        return collar + '<path d="M28 100q22 4 44 0v6q-22 5-44 0z" fill="' + char.accent + '"/>' +
+          '<path d="M51 103q-16-12-12 0-4 12 12 0 16 12 12 0 4-12-12 0" fill="#fff7df"/><circle cx="51" cy="103" r="3.5" fill="#ffb844"/>';
+      case 'overall':
+        return '<path d="M36 81h28v23H36z" fill="' + char.pants + '"/><path d="M41 94h18v9q-9 9-18 0z" fill="' + char.pantsDark + '"/><g fill="#ffda75"><circle cx="39" cy="86" r="3"/><circle cx="61" cy="86" r="3"/></g>';
+      case 'hoodie':
+        return '<path d="M39 101h22l6 12H33z" fill="' + char.shirtDark + '"/><path d="M42 85v9m16-9v9" stroke="#fff6de" stroke-width="3" stroke-linecap="round"/>';
+      case 'stripe': return collar;
+      default:
+        return '<path d="M40 73q10 10 20 0" fill="none" stroke="' + char.accent + '" stroke-width="4"/>' +
+          (char.hair === 'buzz'
+            ? '<path d="M50 84l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff2a2"/>'
+            : '<path d="M36 96h28q-5 14-14 12t-14-12" fill="#fff"/><path d="M49 81v13H37zM52 85v9h10z" fill="#ffd369"/>');
+    }
+  }
+
   function topPath(style, c, accent) {
     /* 身體：肩到腰的圓角形，漸層做立體 */
     const base = '<path d="M28 70q0-8 8-10 6-2 14-2t14 2q8 2 8 10v40q0 8-8 9 -6 1-14 1t-14-1q-8-1-8-9z" fill="url(#' + c + '-shirt)"/>';
@@ -75,7 +109,7 @@
               '<path d="M30 96h40v18q0 6-6 7 -7 1-14 1t-14-1q-6-1-6-7z" fill="url(#' + c + '-pants)"/>';
     } else if (style === 'hoodie') {
       extra = '<path d="M30 68q8 12 20 12t20-12q4 2 4 6 -8 12-24 12t-24-12q0-4 4-6z" fill="url(#' + c + '-shirt)" opacity=".75"/>' +
-              '<path d="M48 84h4v18h-4z" fill="' + accent + '" opacity=".6"/>';
+              '<path d="M49 84h2v17h-2z" fill="' + accent + '" opacity=".6"/>';
     } else if (style === 'stripe') {
       extra = '<g opacity=".45" fill="' + accent + '">' +
               '<rect x="28" y="78" width="44" height="6" rx="3"/>' +
@@ -97,7 +131,7 @@
     const defs =
       '<defs>' +
       '<radialGradient id="' + c + '-skin" cx="38%" cy="30%" r="75%">' +
-        '<stop offset="0" stop-color="#fff" stop-opacity=".55"/>' +
+        '<stop offset="0" stop-color="#fff3e2"/>' +
         '<stop offset="45%" stop-color="' + char.skin + '"/>' +
         '<stop offset="100%" stop-color="' + char.skinDark + '"/></radialGradient>' +
       '<linearGradient id="' + c + '-hair" x1="0" y1="0" x2="0.3" y2="1">' +
@@ -118,23 +152,24 @@
      * 肩膀放在身體外緣，走路擺手才看得出來，不會整條藏在身體後面。 */
     const arm =
       '<path d="M0 0q6 0 7 6v20q0 7-7 7t-7-7V6q1-6 7-6z" fill="url(#' + c + '-limb)"/>' +
+      '<path d="M-7 7Q-6 0 0 0T7 7V16Q0 20-7 16Z" fill="url(#' + c + '-shirt)"/>' +
+      '<path d="M-7 14Q0 17 7 14V17Q0 20-7 17Z" fill="' + char.accent + '"/>' +
       '<circle cx="0" cy="30" r="7.5" fill="url(#' + c + '-skin)"/>';
     /* 腳：褲管 ＋ 鞋子（旋轉原點在髖部） */
     const leg =
       '<path d="M0 0q7 0 8 7v22q0 7-8 7t-8-7V7q1-7 8-7z" fill="url(#' + c + '-pants)"/>' +
-      '<path d="M-9 30h18q3 0 3 4v4q0 4-4 4h-16q-4 0-4-4v-4q0-4 3-4z" fill="' + char.shoe + '"/>';
+      '<path d="M-9 30h18q3 0 3 4v4q0 4-4 4h-16q-4 0-4-4v-4q0-4 3-4z" fill="' + char.shoe + '"/>' +
+      '<path d="M-12 37Q0 39 12 37V38Q12 42 8 42H-8Q-12 42-12 38Z" fill="#fff6df"/>' +
+      '<path d="M-5 33h6" stroke="#fff" opacity=".85" stroke-width="2.5" stroke-linecap="round"/>';
 
     /* 眼睛拆成遠側／近側兩組，轉成四分之三側臉時可以各自縮放 */
+    const eye = x => '<g transform="translate(' + x + ' 43)">' +
+      '<ellipse rx="5.5" ry="7" fill="#30202a"/><path d="M-4 2Q0 5 4 2Q1 10-4 2" fill="#a56848"/>' +
+      '<circle cx="-1.7" cy="-2.6" r="2.2" fill="#fff"/><circle cx="2.3" cy="2" r="1" fill="#fff"/></g>';
     const face =
       '<g class="k-eyes">' +
-        '<g class="k-eye-far">' +
-          '<ellipse cx="38" cy="42" rx="5" ry="6.5" fill="#2C2422"/>' +
-          '<circle cx="36.4" cy="39.6" r="1.9" fill="#fff"/>' +
-        '</g>' +
-        '<g class="k-eye-near">' +
-          '<ellipse cx="62" cy="42" rx="5" ry="6.5" fill="#2C2422"/>' +
-          '<circle cx="60.4" cy="39.6" r="1.9" fill="#fff"/>' +
-        '</g>' +
+        '<g class="k-eye-far">' + eye(38) + '</g>' +
+        '<g class="k-eye-near">' + eye(62) + '</g>' +
       '</g>' +
       '<g class="k-eyes-shut" opacity="0">' +
         '<path d="M32 43q6 5 12 0" stroke="#2C2422" stroke-width="3" fill="none" stroke-linecap="round"/>' +
@@ -144,8 +179,8 @@
         '<path d="M33 37l10 10M43 37l-10 10" stroke="#2C2422" stroke-width="3" stroke-linecap="round"/>' +
         '<path d="M57 37l10 10M67 37l-10 10" stroke="#2C2422" stroke-width="3" stroke-linecap="round"/>' +
       '</g>' +
-      '<ellipse class="k-cheek-far" cx="28" cy="50" rx="6" ry="4" fill="#FF9BB0" opacity=".55"/>' +
-      '<ellipse class="k-cheek-near" cx="72" cy="50" rx="6" ry="4" fill="#FF9BB0" opacity=".55"/>' +
+      '<ellipse class="k-cheek-far" cx="28" cy="50" rx="6" ry="4" fill="#ff7984" opacity=".56"/>' +
+      '<ellipse class="k-cheek-near" cx="72" cy="50" rx="6" ry="4" fill="#ff7984" opacity=".56"/>' +
       '<path class="k-mouth" d="M44 53q6 6 12 0" stroke="#B4574F" stroke-width="3" fill="none" stroke-linecap="round"/>';
 
     /* 結算用的表情：開心（^ ^ 笑眼＋大嘴）、難過（八字眉＋眼淚）、暈眩（X 眼＋小圓嘴） */
@@ -163,7 +198,7 @@
         '<path d="M43 60q7-7 14 0" stroke="#B4574F" stroke-width="3" fill="none" stroke-linecap="round"/>',
       dizzy:
         '<path d="M33 37l10 10M43 37l-10 10M57 37l10 10M67 37l-10 10" stroke="#2C2422" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<ellipse cx="28" cy="51" rx="6" ry="4" fill="#FF9BB0" opacity=".55"/><ellipse cx="72" cy="51" rx="6" ry="4" fill="#FF9BB0" opacity=".55"/>' +
+        '<ellipse cx="28" cy="51" rx="6" ry="4" fill="#ff7984" opacity=".56"/><ellipse cx="72" cy="51" rx="6" ry="4" fill="#ff7984" opacity=".56"/>' +
         '<ellipse cx="50" cy="56" rx="4.5" ry="5.5" fill="#B4574F"/>'
     };
     const faceFinal = opt.mood && MOOD[opt.mood] ? '<g class="k-mood">' + MOOD[opt.mood] + '</g>' : face;
@@ -181,12 +216,12 @@
         '<g class="k-armR" transform="translate(76,74)">' + arm + '</g>' +
         '<g class="k-legR" transform="translate(61,114)">' + leg + '</g>' +
         '<g class="k-legL" transform="translate(39,114)">' + leg + '</g>' +
-        '<g class="k-body">' + topPath(char.top, c, char.accent) + '</g>' +
+        '<g class="k-body">' + topPath(char.top, c, char.accent) + outfitDetail(char) + '</g>' +
         '<g class="k-armL" transform="translate(24,74)">' + arm + '</g>' +
         '<g class="k-head">' +
           '<path d="M44 62h12v10h-12z" fill="' + char.skinDark + '"/>' +
           '<circle cx="50" cy="40" r="30" fill="url(#' + c + '-skin)"/>' +
-          '<g class="k-hair">' + hairPath(char.hair, c) + '</g>' +
+          '<g class="k-hair">' + hairPath(char.hair, c) + hairDetail(char) + '</g>' +
           '<g class="k-face">' + faceFinal + '</g>' +
           /* 鼻尖：從臉的輪廓凸出來，是「有在轉頭」最關鍵的一筆。所以要畫在最上面，
            * 排在頭髮後面會被瀏海蓋掉。也不能用 -skin 漸層 —— 漸層以「自己的

@@ -87,8 +87,27 @@
    * 只有這兩個比例跟樓梯生成有關，所以放在生成器這邊當單一來源，
    * rules.js 的難度表直接讀這裡，避免兩邊各寫一份而漂移。
    */
+  const CLASSIC_STAGES = [
+    { id: 'easy', length: 200 },
+    { id: 'normal', length: 400 },
+    { id: 'hard', length: 600 },
+    { id: 'mythic', length: 800 }
+  ];
+  function classicStage(depth) {
+    let start = 0;
+    for (const stage of CLASSIC_STAGES) {
+      if (depth < start + stage.length || stage.id === 'mythic') {
+        return { id: stage.id, start, length: stage.length };
+      }
+      start += stage.length;
+    }
+  }
+
+  const classicLevel = depth => classicStage(depth).id;
+
   const RATES = {
     baby:   { spike: 0.00, fake: 0.00 },   /* 幼幼班：完全不出現 */
+    classic: { spike: 0, fake: 0 },
     easy:   { spike: 0.06, fake: 0.06 },
     normal: { spike: 0.15, fake: 0.14 },
     hard:   { spike: 0.24, fake: 0.20 },
@@ -126,6 +145,7 @@
   function createGen(seed, difficulty) {
     return {
       seed: String(seed),
+      classic: difficulty === 'classic',
       rates: ratesOf(difficulty),
       rng: RNG.create('stairs|' + seed + '|' + JSON.stringify(ratesOf(difficulty))),
       layer: 0,                 /* 下一層要產出的編號 */
@@ -287,6 +307,10 @@
     const layer = gen.layer;
     const gap = gen.rng.range(C.GAP_MIN, C.GAP_MAX);
     const depth = gen.depth + gap;
+    // 依每層深度計算，讓不同預載批次產生相同階梯。
+    if (gen.classic) {
+      gen.rates = depth <= 20 ? RATES.classic : RATES[classicLevel(depth)];
+    }
     const span = reachSpan(gap);
     const isWide = layer % C.WIDE_EVERY === 0;
     const mustSafe = gen.unsafeRun >= C.SAFE_WINDOW - 1;
@@ -366,7 +390,7 @@
   }
 
   return {
-    KIND, KIND_LIST, SAFE_KINDS, RATES, C,
+    KIND, KIND_LIST, SAFE_KINDS, RATES, C, classicStage, classicLevel,
     createGen, nextLayer, advance, makeStairs,
     ratesOf, reachSpan, spanGap, x0Range, x0RangeAll, clearWallGaps
   };

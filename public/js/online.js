@@ -613,8 +613,7 @@
 
       if (els.roomTitle) els.roomTitle.textContent = SRV(room.name);
       if (els.roomDiff) {
-        els.roomDiff.innerHTML = Rules.DIFFICULTY_LIST
-          .filter(id => Rules.DIFFICULTY[id].versus)
+        els.roomDiff.innerHTML = Rules.ONLINE_DIFFICULTIES
           .map(id => '<button class="diff-btn' + (room.difficulty === id ? ' on' : '') +
             '" type="button" data-diff="' + id + '"' + (iAmHost && room.phase === 'lobby' ? '' : ' disabled') +
             '>' + T('diff.' + id) + '</button>').join('');

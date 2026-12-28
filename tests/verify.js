@@ -659,7 +659,30 @@ group('深度、里程碑與世界');
 }
 
 /* ---------------------------------------------------------- */
-group('四段難度參數（規劃書 §1.7）');
+group('經典模式');
+{
+  for (const [i, id] of ['easy', 'normal', 'hard', 'mythic'].entries()) {
+    const depth = [0, 200, 600, 1200][i];
+    eq(Rules.classicLevel(depth), id, depth + ' 公尺進入 ' + id);
+    eq(Rules.classicLevel(depth + [200, 400, 600, 800][i] - 1), id, '不提前升級');
+    near(Rules.classicSpeed(depth), Rules.DIFFICULTY[id].scrollBase, 1e-9, '階段起速');
+  }
+  near(Rules.classicSpeed(2000), 4.4 * 2.6, 1e-9, '2000 公尺達到神話速度上限');
+  near(Rules.classicSpeed(5000), 4.4 * 2.6, 1e-9, '神話速度上限');
+  const gen = Stairs.createGen('classic-test', 'classic');
+  const start = Stairs.advance(gen, 20);
+  ok(start.filter(s => s.depth <= 20).every(s => !['spike', 'fake'].includes(s.kind)), '開場無刺階或假階');
+  const middle = Stairs.advance(gen, 250);
+  const mid = gen.rates;
+  const end = Stairs.advance(gen, 1550);
+  const all = Stairs.advance(Stairs.createGen('classic-test', 'classic'), 1550);
+  ok(JSON.stringify(start.concat(middle, end)) === JSON.stringify(all), '不同預載批次產生相同經典階梯');
+  for (const kind of ['spike', 'fake']) {
+    ok(mid[kind] > 0 && mid[kind] < gen.rates[kind] && gen.rates[kind] === Stairs.RATES.mythic[kind],
+      kind + ' 隨深度增加至神話上限');
+  }
+}
+group('難度參數（規劃書 §1.7）');
 {
   const table = {
     baby:   { scrollBase: 1.2, accelEvery: 30, accelRate: 0.05, scrollCap: 1.5, hp: 20, ceilInterval: null, spikeRate: 0.00, fakeRate: 0.00 },
@@ -668,7 +691,7 @@ group('四段難度參數（規劃書 §1.7）');
     hard:   { scrollBase: 3.6, accelEvery: 18, accelRate: 0.15, scrollCap: 2.6, hp: 9, ceilInterval: 0.4, spikeRate: 0.24, fakeRate: 0.20 },
     mythic: { scrollBase: 4.4, accelEvery: 15, accelRate: 0.18, scrollCap: 2.6, hp: 8, ceilInterval: 0.3, spikeRate: 0.30, fakeRate: 0.26 }
   };
-  eq(Rules.DIFFICULTY_LIST.join(','), 'baby,easy,normal,hard,mythic', '五段難度：幼幼班／簡單／普通／困難／神話');
+  eq(Rules.DIFFICULTY_LIST.join(','), 'baby,classic,easy,normal,hard,mythic', '六段難度：幼幼班／經典／簡單／普通／困難／神話');
   for (const id in table) {
     const want = table[id], got = Rules.DIFFICULTY[id];
     let same = true;
